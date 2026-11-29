@@ -48,7 +48,7 @@
      "l": "Gross margin",
      "v": 39.5,
      "u": "%",
-     "d": "-3pct (peak 52% in 2022)",
+     "d": "-3pct (peak 51.5% in 2022)",
      "c": "dn"
     },
     {
@@ -106,7 +106,7 @@
      "l": "Margin kotor",
      "v": 39.5,
      "u": "%",
-     "d": "-3pct (puncak 52% tahun 2022)",
+     "d": "-3pct (puncak 51,5% tahun 2022)",
      "c": "dn"
     },
     {
@@ -164,7 +164,7 @@
      "l": "毛利率",
      "v": 39.5,
      "u": "%",
-     "d": "-3pct（2022 峰值 52%）",
+     "d": "-3pct（2022 峰值 51.5%）",
      "c": "dn"
     },
     {
@@ -855,7 +855,7 @@
      "l": "P/B",
      "v": "0.36x",
      "u": "",
-     "d": "0.36x parent BVPS 305.7",
+     "d": "0.36x parent BVPS 302.4",
      "c": "flat"
     },
     {
@@ -899,7 +899,7 @@
      "l": "P/B",
      "v": "0,36x",
      "u": "",
-     "d": "0.36x BVPS induk 305.7",
+     "d": "0.36x BVPS induk 302.4",
      "c": "flat"
     },
     {
@@ -943,7 +943,7 @@
      "l": "市净率",
      "v": "0.36x",
      "u": "",
-     "d": "0.36x 母公司 BVPS 305.7",
+     "d": "0.36x 母公司 BVPS 302.4",
      "c": "flat"
     },
     {
@@ -1368,7 +1368,7 @@
    "en": [
     [
      "Gross margin",
-     "43% (peak 52%)",
+     "43% (peak 51.5%)",
      1,
      82,
      "declining since 2022"
@@ -1412,7 +1412,7 @@
    "id": [
     [
      "Margin kotor",
-     "43% (puncak 52%)",
+     "43% (puncak 51,5%)",
      1,
      82,
      "menurun sejak 2022"
@@ -1456,7 +1456,7 @@
    "zh": [
     [
      "毛利率",
-     "43%（峰值 52%）",
+     "43%（峰值 51.5%）",
      1,
      82,
      "2022 年见顶后回落"
@@ -2010,7 +2010,7 @@
    [
     "05",
     "New growth initiatives",
-    "PIER Mini LNG operating; dry port throughput +15%; Jababeka Bizpark phase-I handed over; land bank 5,089 ha."
+    "PIER Mini LNG operating; dry port throughput +20.2% (9M26); Jababeka Bizpark phase-I handed over; land bank 5,089 ha."
    ],
    [
     "06",
@@ -2042,7 +2042,7 @@
    [
     "05",
     "Inisiatif pertumbuhan baru",
-    "Mini LNG PIER beroperasi; throughput pelabuhan darat +15%; fase-I Jababeka Bizpark diserahkan; cadangan lahan 5,089 ha."
+    "Mini LNG PIER beroperasi; throughput pelabuhan darat +20,2% (9M26); fase-I Jababeka Bizpark diserahkan; cadangan lahan 5,089 ha."
    ],
    [
     "06",
@@ -2074,7 +2074,7 @@
    [
     "05",
     "新增长点布局",
-    "PIER Mini LNG 投运；干港吞吐 +15%；Jababeka Bizpark 一期交付；土地储备 5,089 公顷。"
+    "PIER Mini LNG 投运；干港吞吐 +20.2%（9M26）；Jababeka Bizpark 一期交付；土地储备 5,089 公顷。"
    ],
    [
     "06",
@@ -4020,7 +4020,7 @@
    "risk": [
     [
      "EBITDA / interest",
-     "4.4x (FY25) · 4.5x (9M26 LTM)",
+     "4.4x (FY25) · 4.9x (9M26 LTM)",
      0
     ],
     [
@@ -4198,7 +4198,7 @@
    "risk": [
     [
      "EBITDA / bunga",
-     "4,4x (FY25) · 4,5x (LTM 9M26)",
+     "4,4x (FY25) · 4,9x (LTM 9M26)",
      0
     ],
     [
@@ -4376,7 +4376,7 @@
    "risk": [
     [
      "EBITDA / 利息",
-     "4.4x（FY25）",
+     "4.4x（FY25）· 4.9x（9M26 LTM）",
      0
     ],
     [
@@ -4531,7 +4531,7 @@
     ],
     [
      "Shares outstanding",
-     "20.59 bn weighted avg (audited) · 20.82 bn issued (FS Q3 2026)"
+     "20.82 bn issued · 20.81 bn weighted (9M26) · 20.59 bn weighted (FY25)"
     ],
     [
      "FY25 EPS (audited)",
@@ -4697,7 +4697,7 @@
     ],
     [
      "Saham beredar",
-     "20,59 miliar rata-rata tertimbang (audit) · 20,82 miliar beredar (FS Q3 2026)"
+     "20,82 miliar beredar · 20,81 miliar tertimbang (9M26) · 20,59 miliar tertimbang (FY25)"
     ],
     [
      "EPS FY25 (audit)",
@@ -4863,7 +4863,7 @@
     ],
     [
      "总股本",
-     "20.59B 加权平均（审计）· 20.82B 发行（FS Q3 2026）"
+     "20.82B 发行 · 20.81B 加权（9M26）· 20.59B 加权（FY25）"
     ],
     [
      "FY25 EPS（审计）",
@@ -5084,7 +5084,7 @@
   "en": {
    "h": "Valuation Illustration",
    "sub": "EV/EBITDA · P/E · P/B · SOTP · NAV vs. market price — illustrative only, not investment advice",
-   "disc": "Based on audited FY2025 results and the 26 Nov 2026 close of 109.0 IDR. Weighted shares 20.59 bn (20.82 bn issued); parent BVPS 304.1; EPS 20.55; EBITDA 1,735.5 bn; net debt (9M26) 1,710.1 bn (debt 4,863.8 − cash 3,153.7). Market cap uses 20.82 bn issued shares; EPS/BVPS use 20.59 bn weighted. EV/EBITDA net-debt basis uses the 9M26 figure.",
+   "disc": "Based on audited FY2025 results and the 26 Nov 2026 close of 109.0 IDR. Weighted shares 20.59 bn (20.82 bn issued); parent BVPS 304.1; EPS 20.55; EBITDA 1,735.5 bn; net debt (9M26) 1,710.1 bn (debt 4,863.8 − cash 3,153.7). Market cap uses 20.82 bn issued shares; FY25 EPS/BVPS use 20.59 bn weighted (9M26 BVPS uses 20.82 bn issued). EV/EBITDA net-debt basis uses the 9M26 figure.",
    "inputsH": "Inputs (audited FY2025 unless noted)",
    "inputs": [
     [
@@ -5211,7 +5211,7 @@
      "0.36x"
     ],
     [
-     "Implied P/B (total equity BVPS 393.6)",
+     "Implied P/B (total equity BVPS 395.6)",
      "0.28x"
     ],
     [
@@ -5231,7 +5231,7 @@
   "id": {
    "h": "Ilustrasi Valuasi",
    "sub": "EV/EBITDA · P/E · P/B · SOTP · NAV dibanding harga pasar — hanya ilustrasi, bukan saran investasi",
-   "disc": "Berdasarkan hasil audit FY2025 dan harga penutupan 26 Nov 2026 sebesar 109,0 IDR. Saham tertimbang 20,59 miliar (20,82 miliar beredar); BVPS induk 304,1; EPS 20,55; EBITDA 1.735,5 miliar; utang bersih (9M26) 1.710,1 miliar (utang 4.863,8 − kas 3.153,7). Kapitalisasi pasar memakai 20,82 miliar saham beredar; EPS/BVPS memakai 20,59 miliar tertimbang. Basis utang bersih EV/EBITDA memakai angka 9M26.",
+   "disc": "Berdasarkan hasil audit FY2025 dan harga penutupan 26 Nov 2026 sebesar 109,0 IDR. Saham tertimbang 20,59 miliar (20,82 miliar beredar); BVPS induk 304,1; EPS 20,55; EBITDA 1.735,5 miliar; utang bersih (9M26) 1.710,1 miliar (utang 4.863,8 − kas 3.153,7). Kapitalisasi pasar memakai 20,82 miliar saham beredar; EPS/BVPS FY25 memakai 20,59 miliar tertimbang (BVPS 9M26 memakai 20,82 miliar saham beredar). Basis utang bersih EV/EBITDA memakai angka 9M26.",
    "inputsH": "Masukan (audit FY2025 kecuali disebut)",
    "inputs": [
     [
@@ -5358,7 +5358,7 @@
      "0,36x"
     ],
     [
-     "P/B tersirat (BVPS ekuitas total 393,6)",
+     "P/B tersirat (BVPS ekuitas total 395,6)",
      "0,28x"
     ],
     [
@@ -5378,7 +5378,7 @@
   "zh": {
    "h": "估值测算",
    "sub": "EV/EBITDA · P/E · P/B · SOTP · NAV 与现价对比 —— 仅作说明性估算，不构成投资建议",
-   "disc": "基于 FY2025 审计结果与 2026-11-26 收盘价 109.0 盾。加权股本 20.59B（发行 20.82B）；母公司 BVPS 304.1；EPS 20.55；EBITDA 1,735.5B；净负债（9M26）1,710.1B（债务 4,863.8 − 现金 3,153.7）。市值按发行 20.82B 股计算；EPS/BVPS 按加权 20.59B 股。EV/EBITDA 净负债口径采用 9M26 数字。",
+   "disc": "基于 FY2025 审计结果与 2026-11-26 收盘价 109.0 盾。加权股本 20.59B（发行 20.82B）；母公司 BVPS 304.1；EPS 20.55；EBITDA 1,735.5B；净负债（9M26）1,710.1B（债务 4,863.8 − 现金 3,153.7）。市值按发行 20.82B 股计算；FY25 EPS/BVPS 按加权 20.59B 股（9M26 BVPS 按 20.82B 发行股）。EV/EBITDA 净负债口径采用 9M26 数字。",
    "inputsH": "输入（FY2025 审计口径，另有注明除外）",
    "inputs": [
     [
@@ -5505,7 +5505,7 @@
      "0.36x"
     ],
     [
-     "隐含市净率（总权益 393.6）",
+     "隐含市净率（总权益 395.6）",
      "0.28x"
     ],
     [
@@ -5729,12 +5729,12 @@
     [
      "Market capitalization",
      "2.27 tn IDR @ 109",
-     "109 × 20.82 bn issued shares (20.59 bn weighted for EPS/BVPS)"
+     "109 × 20.82 bn issued shares (20.59 bn weighted for EPS (FY25); 20.82 bn issued for 9M26 BVPS)"
     ],
     [
      "Shares outstanding",
-     "20.82 bn issued · 20.59 bn weighted",
-     "FS Q3 2026 note 22: 20,824,888,369 issued; 20,806,183,436 weighted"
+     "20.82 bn issued · 20.81 bn weighted (9M26) · 20.59 bn weighted (FY25)",
+     "FS Q3 2026 note 22: 20,824,888,369 issued; 20,806,183,436 9M26 weighted; 20,594,009,411 FY25 weighted"
     ],
     [
      "Beta (5Y monthly)",
@@ -5753,7 +5753,7 @@
     ],
     [
      "Book value / share",
-     "305.7 parent / 393.6 total",
+     "302.4 parent / 389.2 total",
      "30 Sep 2026 (unaudited); FY25 audited 304.1 / 395.6"
     ],
     [
@@ -5764,7 +5764,7 @@
     [
      "Price / book",
      "0.36x",
-     "Parent BVPS 305.7 (9M26); 0.28x total equity 393.6"
+     "Parent BVPS 302.4 (9M26, 20.82bn issued); 0.28x total equity 389.2"
     ],
     [
      "Price / sales",
@@ -5845,12 +5845,12 @@
     [
      "Kapitalisasi pasar",
      "2,27 tn Rp @ 109",
-     "109 × 20,82 miliar saham beredar (20,59 miliar tertimbang untuk EPS/BVPS)"
+     "109 × 20,82 miliar saham beredar (20,59 miliar tertimbang untuk EPS (FY25); 20,82 miliar beredar untuk BVPS 9M26)"
     ],
     [
      "Saham beredar",
-     "20,82 miliar beredar · 20,59 miliar tertimbang",
-     "FS Q3 2026 catatan 22: 20.824.888.369 beredar; 20.806.183.436 tertimbang"
+     "20,82 miliar beredar · 20,81 miliar tertimbang (9M26) · 20,59 miliar tertimbang (FY25)",
+     "FS Q3 2026 catatan 22: 20.824.888.369 beredar; 20.806.183.436 tertimbang 9M26; 20.594.009.411 tertimbang FY25"
     ],
     [
      "Beta (5Y bulanan)",
@@ -5869,7 +5869,7 @@
     ],
     [
      "Nilai buku per saham",
-     "305,7 induk / 393,6 total",
+     "302,4 induk / 389,2 total",
      "30 Sep 2026 (tidak diaudit); audit FY25 304,1 / 395,6"
     ],
     [
@@ -5880,7 +5880,7 @@
     [
      "Harga / buku",
      "0,36x",
-     "BVPS induk 305,7 (9M26); 0,28x ekuitas total 393,6"
+     "BVPS induk 302,4 (9M26, 20,82 miliar saham beredar); 0,28x ekuitas total 389,2"
     ],
     [
      "Harga / penjualan",
@@ -5965,8 +5965,8 @@
     ],
     [
      "流通股本",
-     "208.2 亿发行 · 205.9 亿加权",
-     "FS Q3 2026 附注 22：发行 20,824,888,369 股；加权 20,806,183,436 股"
+     "208.2 亿发行 · 208.1 亿加权（9M26）· 205.9 亿加权（FY25）",
+     "FS Q3 2026 附注 22：发行 20,824,888,369 股；9M26 加权 20,806,183,436 股；FY25 加权 20,594,009,411 股"
     ],
     [
      "Beta（5 年月度）",
@@ -5985,7 +5985,7 @@
     ],
     [
      "每股净资产",
-     "305.7 母公司 / 393.6 总权益",
+     "302.4 母公司 / 389.2 总权益",
      "2026-09-30（未审计）；FY25 审计 304.1 / 395.6"
     ],
     [
@@ -5996,7 +5996,7 @@
     [
      "市净率",
      "0.36x",
-     "母公司 BVPS 305.7（9M26）；总权益 393.6 对应 0.28x"
+     "母公司 BVPS 302.4（9M26，20.82B 发行）；总权益 389.2 对应 0.28x"
     ],
     [
      "市销率",
@@ -6078,13 +6078,13 @@
   "revenue": [
    3139.9,
    2931.0,
-   2995.0,
-   2712.0,
+   2994.8,
+   2711.9,
    2253.9,
    2396.1,
-   2490.0,
-   2747.0,
-   3291.9,
+   2490.3,
+   2720.3,
+   3299.6,
    4602.6,
    5149.4
   ],
@@ -6097,7 +6097,7 @@
    45.2,
    88.0,
    41.0,
-   529.0,
+   528.6,
    770.1,
    857.1
   ],
@@ -6109,8 +6109,8 @@
    118.8,
    -47.8,
    -5,
-   -64,
-   306,
+   -64.0,
+   305.6,
    363.3,
    423.2
   ],
@@ -6161,8 +6161,8 @@
    37.4,
    42.5,
    43.9,
-   52.0,
-   46.5,
+   51.5,
+   46.6,
    42.7,
    39.5
   ],
@@ -6175,7 +6175,7 @@
    1.9,
    3.5,
    1.5,
-   16.1,
+   16.0,
    16.7,
    16.6
   ],
@@ -6265,8 +6265,8 @@
    29.8,
    33.5,
    32.8,
-   39.6,
-   38.1,
+   40.0,
+   38.0,
    35.1,
    33.7
   ],
@@ -6330,8 +6330,8 @@
    11.6,
    17.1,
    11.3,
-   14.3,
-   13.3,
+   14.5,
+   13.2,
    36.7,
    43.4
   ],
@@ -6369,7 +6369,7 @@
    7.8,
    11.9,
    3.8,
-   10.2,
+   10.3,
    6.4,
    32.9,
    33.7
@@ -6621,12 +6621,12 @@
   ],
   "ni3": {
    "cons": [
-    529,
+    528.6,
     770.1,
     857.1
    ],
    "parent": [
-    306,
+    305.6,
     363.3,
     423.2
    ]
@@ -6895,7 +6895,7 @@
      "-65.9%"
     ]
    ],
-   "disc": "Method & data source: total land bank book value = 5,470.9 IDR bn, the 30-Sep-2026 carrying value (at cost) of land for development (FS Q3 2026 note 7: Cikarang 3,474.9 + Kendal 411.5 + Tanjung Lesung 1,528.0 + Morotai 56.5). Per share = book value × factor ÷ 20.82 bn issued shares (20.59 bn weighted); comparison price = 109.0 IDR (2026-11-26 close). Gross asset view: liabilities and net debt are NOT deducted here (total liabilities 7,046.0; 9M26 net debt 1,710.1), so per-share figures are land value only, not an equity value.",
+   "disc": "Method & data source: total land bank book value = 5,470.9 IDR bn, the 30-Sep-2026 carrying value (at cost) of land for development (FS Q3 2026 note 7: Cikarang 3,474.9 + Kendal 411.5 + Tanjung Lesung 1,528.0 + Morotai 56.5). Per share = book value × factor ÷ 20.82 bn issued shares; comparison price = 109.0 IDR (2026-11-26 close). Gross asset view: liabilities and net debt are NOT deducted here (total liabilities 7,046.0; 9M26 net debt 1,710.1), so per-share figures are land value only, not an equity value.",
    "note": "Safety margin = upside of the asset value vs the price paid = (per-share land value − market price) ÷ per-share land value, shown for every factor row (a negative margin means the share price already exceeds the land-backed value). Book value is at cost, not market: market asking prices per project range from 2.4x to 27.0x of book (Land Bank page). The 75% / 50% / 25% factors illustrate book-value haircuts; actual recoverable value depends on sale timing, parcel mix and compulsory-sale discounts."
   },
   "id": {
@@ -6938,7 +6938,7 @@
      "-65,9%"
     ]
    ],
-   "disc": "Metode & sumber data: total nilai buku lahan = 5.470,9 Rp miliar, nilai tercatat (biaya perolehan) per 30 Sep 2026 untuk lahan pengembangan (catatan 7 FS Q3 2026: Cikarang 3.474,9 + Kendal 411,5 + Tanjung Lesung 1.528,0 + Morotai 56,5). Per saham = nilai buku × faktor ÷ 20,82 miliar saham beredar (20,59 miliar tertimbang); harga pembanding = 109,0 IDR (penutupan 26 Nov 2026). Pandangan aset bruto: liabilitas dan utang bersih TIDAK dikurangkan di sini (total liabilitas 7.046,0; utang bersih 9M26 1.710,1), sehingga angka per saham hanyalah nilai lahan, bukan nilai ekuitas.",
+   "disc": "Metode & sumber data: total nilai buku lahan = 5.470,9 Rp miliar, nilai tercatat (biaya perolehan) per 30 Sep 2026 untuk lahan pengembangan (catatan 7 FS Q3 2026: Cikarang 3.474,9 + Kendal 411,5 + Tanjung Lesung 1.528,0 + Morotai 56,5). Per saham = nilai buku × faktor ÷ 20,82 miliar saham beredar; harga pembanding = 109,0 IDR (penutupan 26 Nov 2026). Pandangan aset bruto: liabilitas dan utang bersih TIDAK dikurangkan di sini (total liabilitas 7.046,0; utang bersih 9M26 1.710,1), sehingga angka per saham hanyalah nilai lahan, bukan nilai ekuitas.",
    "note": "Margin aman = upside nilai aset terhadap harga beli = (nilai lahan per saham − harga pasar) ÷ nilai lahan per saham, ditampilkan untuk setiap baris faktor (margin negatif berarti harga saham sudah melebihi nilai berpenopang lahan). Nilai buku adalah biaya perolehan, bukan pasar: harga penawaran per proyek berkisar 2,4x–27,0x dari buku (halaman Land Bank). Faktor 75% / 50% / 25% mengilustrasikan pemangkasan nilai buku; nilai yang dapat dipulihkan aktual bergantung pada waktu penjualan, campuran bidang tanah, dan diskon jual paksa."
   },
   "zh": {
@@ -6981,7 +6981,7 @@
      "-65.9%"
     ]
    ],
-   "disc": "方法与数据来源：土地总账面价值 = 5,470.9 十亿盾，为 2026-09-30（成本法）开发土地账面价值（FS Q3 2026 附注 7：Cikarang 3,474.9 + Kendal 411.5 + Tanjung Lesung 1,528.0 + Morotai 56.5）。每股 = 账面价值 × 系数 ÷ 208.2 亿股（加权 205.9 亿）；对比价为 109.0 盾（2026-11-26 收盘）。此为总资产视角：此处未扣除负债与净债务（总负债 7,046.0；9M26 净债务 1,710.1），故每股数值仅为土地价值，并非股权价值。",
+   "disc": "方法与数据来源：土地总账面价值 = 5,470.9 十亿盾，为 2026-09-30（成本法）开发土地账面价值（FS Q3 2026 附注 7：Cikarang 3,474.9 + Kendal 411.5 + Tanjung Lesung 1,528.0 + Morotai 56.5）。每股 = 账面价值 × 系数 ÷ 208.2 亿股（发行）；对比价为 109.0 盾（2026-11-26 收盘）。此为总资产视角：此处未扣除负债与净债务（总负债 7,046.0；9M26 净债务 1,710.1），故每股数值仅为土地价值，并非股权价值。",
    "note": "安全边际 =（每股土地价值 − 市价）÷ 每股土地价值，即相对买入价的上行空间，每个系数行均显示（负值表示股价已高于土地托底价值）。账面价值为成本口径而非市价：各项目市场挂牌价为账面 2.4x–27.0x（见 Land Bank 页）。75% / 50% / 25% 系数用于说明账面价值折价；实际可回收价值取决于出售时点、地块组合与强制出售折扣。"
   }
  },
@@ -7001,7 +7001,7 @@
    },
    {
     "p": "BVPS",
-    "x": "Book Value Per Share — shareholders' equity per share; here parent equity 6,263.6 bn ÷ 20.59 bn weighted shares = 304.1 IDR."
+    "x": "Book Value Per Share — shareholders' equity per share; 9M26 parent equity 6,295.1 bn ÷ 20.82 bn issued shares = 302.4 IDR (FY25 audited: 6,263.6 ÷ 20.59 bn weighted = 304.1 IDR)."
    },
    {
     "p": "SOTP",

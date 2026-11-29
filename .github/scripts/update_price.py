@@ -11,13 +11,13 @@ TICKER = "KIJA.JK"
 DMAS_TICKER = "DMAS.JK"
 BEST_TICKER = "BEST.JK"
 LPCK_TICKER = "LPCK.JK"
-SHARES_BN = 20.59  # weighted avg shares (bn), for EPS/BVPS
+SHARES_BN = 20.59  # FY25 weighted avg shares (bn), for EPS only
 SHARES_ISSUED_BN = 20.82  # issued shares (bn), for market cap / P/S / per-share valuation
 YTD_BASE = 210.0  # 2025-12-30 close, YTD 2026 base (52-week base is the separate first_close from Yahoo)
 EPS = 20.55        # FY25 audited EPS (IDR)
 EPS_TTM = 9.96     # TTM EPS: FY25 20.55 − 9M25 13.50 + 9M26 2.91 (IDR)
-BVPS = 305.7       # 9M26 parent equity 6,295.1bn / 20.59bn shares (IDR)
-BVPS_TOTAL = 393.6 # 9M26 total equity 8,105.1bn / 20.59bn shares (IDR)
+BVPS = 302.4       # 9M26 parent equity 6,295.1bn / 20.82bn issued shares (IDR)
+BVPS_TOTAL = 389.2 # 9M26 total equity 8,105.1bn / 20.82bn issued shares (IDR)
 DPS = 2.03         # FY25 dividend per share (IDR)
 REV_BN = 5149.4    # FY25 audited revenue (bn)
 NET_DEBT_BN = 1710.1  # 9M26 net debt (bn): debt 4,863.8 - cash 3,153.7
@@ -345,7 +345,7 @@ def main():
                 # Dividend yield
                 dy = _f(DPS / price * 100, 1, dec)
                 peers[3][1] = ("约 " if lang == "zh" else "~") + dy + "%"
-                # YTD 2026 (base 181.1, 2025-12-30 close)
+                # YTD 2026 (base 210.0, 2025-12-30 close)
                 ytd = round((price - YTD_BASE) / YTD_BASE * 100)
                 peers[5][1] = f"{ytd}% ({YTD_BASE} → {price})" if lang != "zh" else f"{ytd}%（{YTD_BASE} → {price}）"
                 # DMAS column (col 2), live price-derived
