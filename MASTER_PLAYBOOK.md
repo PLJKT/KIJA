@@ -105,7 +105,7 @@ Top-level keys (add or remove per company, but keep names stable once shipped):
 | `WC` | Working capital: `years[]`, `ar`, `arLT`, `ap`, `deposits`, `revenue` arrays |
 | `LAND` | Per-project land bank rows: `p`, `loc`, `st`, `ha`, `dev`, `book`, `m2`, `mLo`, `mHi`, `uplift`; plus KPI cards and `total` |
 | `VAL` | Valuation: KPI cards, monthly price/close/events/stats, peer comparison, analyst targets, volume array, price range array |
-| `VALI` | Valuation illustration: method comparison table (P/E, P/B, DCF, liquidation) |
+| `VALI` | Valuation illustration: method comparison table (P/E, P/B, EBITDA multiple, SOTP, NAV) + asset-revaluation ceiling and landbank value per share |
 | `LIQ` | Liquidation value calculation |
 | `LBV` | Landbank value per share at 100/75/50/25% factor |
 | `FY` | Per-year deep-dive page data: segment pies, P&L snapshot, balance sheet, cash bridge, revenue breakdown, one-off costs |
@@ -184,12 +184,12 @@ Top-level keys (add or remove per company, but keep names stable once shipped):
 
 ### Valuation-method range chart (vi-1) — settled design
 
-For a per-share value comparison across methods (P/E, P/B, DCF, SOTP) vs current price:
+For a per-share value comparison across methods (P/E, P/B, EBITDA multiple, SOTP, NAV) vs current price:
 
 - **Floating range bars**: per method one row with transparent placeholder + colored range (low–high) + a base-value dot. Label: base value **above** the dot (position 'top'); high value at the range right end (only if `high − low > 0.05`, else hide to avoid "2550" overlaps).
 - **SOTP single target**: render as its own grey bar (placeholder row 0 + one bar series with data only at SOTP row), tooltip reads original `[low, base, high]` values.
 - **Current Price row**: a red bar from 0 to the exact live price, on an **independent stack** (`stack: 'p'`, NOT merged into the range stack) so its length matches the price scale precisely; place it above SOTP; widen `grid.left` (~92px) so long row labels like "Current Price 151" are not truncated. Do NOT draw a vertical dashed price line across the chart (user rejected it).
-- **Per-method distinct colors** (never same hue): e.g. P/E blue `#2E7FB8/#1D5E8F`, P/B purple `#8E5AA8/#6A3F8F`, DCF orange `#D98E2B/#B06E1B`, SOTP grey-blue `#7A8A99/#5C6B7A`, Current Price red `#C0392B`.
+- **Per-method distinct colors** (never same hue): e.g. P/E blue `#2E7FB8/#1D5E8F`, P/B purple `#8E5AA8/#6A3F8F`, EBITDA multiple orange `#D98E2B/#B06E1B`, SOTP grey-blue `#7A8A99/#5C6B7A`, Current Price red `#C0392B`.
 - **Slim legend**: only `Price` and `Base` entries; series with empty names don't appear in the legend.
 - Trilingual heading via `VALI[lang].chartH`.
 
@@ -250,7 +250,7 @@ Four lines on one axis across 12 points (`AN.years` + `9M26`), rendered as a ful
 3. **Debt & Solvency** — KPI cards (total debt, avg cost, cash, net debt, EBITDA/interest, net debt/EBITDA), debt-by-lender chart, maturity ladder, solvency trend, cash vs debt, debt instruments table, credit ratings, refinancing recap, **working capital table** (AR, AR long-term, AP, customer deposits, DSO/DPO by year).
 4. **Land Bank** — KPI cards (total ha, dev ha, book value, implied uplift), per-project table with ha / dev ha / book value / book per sqm / market low / market high / uplift.
 5. **Valuation** — KPI cards (price, 52wk range, market cap, P/B, P/E, dividend yield), 12-month share price chart with volume bars below, price range per month, trading snapshot (volume, turnover, RSI, DMA), peer comparison, analyst targets.
-6. **Valuation Illustration** — method comparison table: P/E, P/B, DCF, liquidation value, landbank value per share at 100/75/50/25%. Each row: method, input, implied value per share, vs current price, safety margin. Landbank per-share in a **separate table**, not combined with other methods. **Safety margin is ALWAYS computed and shown for every row** — formula `(per-share value − price) ÷ per-share value`, displayed even when negative (a negative margin means the price already exceeds the asset-backed value). Never render `n/a` for safety margin (user requirement, v1.16.0).
+6. **Valuation Illustration** — method comparison table: P/E, P/B, EBITDA multiple, SOTP, NAV, asset-revaluation ceiling (`LIQ`, explicitly not a liquidation estimate), landbank value per share at 100/75/50/25%. Each row: method, input, implied value per share, vs current price, safety margin. Landbank per-share in a **separate table**, not combined with other methods. **Safety margin is ALWAYS computed and shown for every row** — formula `(per-share value − price) ÷ per-share value`, displayed even when negative (a negative margin means the price already exceeds the asset-backed value). Never render `n/a` for safety margin (user requirement, v1.16.0).
 7. **Risk & Direction** — data-derived risk rows (colored green/amber/red), **Top 3 improvement actions** (each tied to a measurable data gap), **Market opportunities** (current macro context, sourced).
 8. **Holding Structure** — subsidiaries table: entity, activity, via, ownership %, assets, status.
 9. **Organization** — corporate facts, boards, committees, key people.
@@ -329,7 +329,7 @@ Every number in the Risk & Direction page, annual-page narrative, and comparison
 - All live-derived numbers must auto-recompute when `refPrice` changes — user will verify with "are all related numbers auto-updated?"
 - **The Action patches `data.json` ONLY — it does NOT touch the inline blocks in `index.html`.** Every price update therefore leaves `index.html`'s embedded `KP.val` / `FY.refPrice` stale (online the fetched `data.json` overrides them, so the live site looks right; but `file://` and offline open show the old price). After any price refresh, or whenever a user reports "tag still shows old price", rebuild the embedded `KP` / `FY` blocks from `data.json` (same rebuild rule as §3) and commit both files.
 - **Live-price textual staleness**: headings/narratives must not hard-code a dated price ("current 176 (21 Sep 2026)"). Use data-agnostic wording ("latest close") and let render-time substitution (e.g. the `_sp()`/`_vll` `.replace(/180/g, refPrice)` pattern) fill in the live value. Stale dated numbers in headings were a repeated user complaint.
-- **update_price.py derived-metric contracts (v1.22.0)**: EPS_TTM = 9.96, BVPS parent = 305.7 (total equity 393.6). The P/B KPI card is written as a string (`"0.35x"`) with an empty unit so `fmtN` cannot round it to 0.4x; the P/E detail reads `TTM ≈10.7x on EPS 9.96` in all three languages. Verify the chain with `gh workflow run update-price.yml`: the bot commit must move P/B consistently with the price (run 44966017725 -> commit 1a2dbd3).
+- **update_price.py derived-metric contracts (v1.23.4)**: EPS_TTM = 9.96 (TTM through 9M26: FY25 20.55 − 9M25 13.50 + 9M26 2.91), FY25 EPS = 20.55; BVPS parent = 305.7 (9M26 parent equity 6,295.1 / 20.82bn issued; total-equity BVPS 393.6). Market cap, LIQ and LBV use 20.82bn issued shares; EPS/BVPS keep 20.59bn weighted. At the 2026-11-26 anchor 109: P/E 5.3x, P/B 0.36x (parent) / 0.28x (total equity), dividend yield 1.9%. Verify the chain with `gh workflow run update-price.yml`: the bot commit must move P/B consistently with the price (run 44966017725 -> commit 1a2dbd3).
 
 ---
 

@@ -11,7 +11,9 @@ TICKER = "KIJA.JK"
 DMAS_TICKER = "DMAS.JK"
 BEST_TICKER = "BEST.JK"
 LPCK_TICKER = "LPCK.JK"
-SHARES_BN = 20.59  # weighted avg shares (bn)
+SHARES_BN = 20.59  # weighted avg shares (bn), for EPS/BVPS
+SHARES_ISSUED_BN = 20.82  # issued shares (bn), for market cap / P/S / per-share valuation
+YTD_BASE = 210.0  # 2025-12-30 close, YTD 2026 base (52-week base is the separate first_close from Yahoo)
 EPS = 20.55        # FY25 audited EPS (IDR)
 EPS_TTM = 9.96     # TTM EPS: FY25 20.55 − 9M25 13.50 + 9M26 2.91 (IDR)
 BVPS = 305.7       # 9M26 parent equity 6,295.1bn / 20.59bn shares (IDR)
@@ -120,12 +122,12 @@ def main():
     rsi, dma50, dma200, avgvol20, turn_bn, last_vol_m, tech_date, hi52, lo52, lo_date, first_close = fetch_technicals(TICKER)
 
     # price-derived valuation constants (recomputed every run)
-    mcap_b = price * SHARES_BN
+    mcap_b = price * SHARES_ISSUED_BN
     mcap_tn = mcap_b / 1000
     pe = price / EPS
     pb_p = price / BVPS
     pb_t = price / BVPS_TOTAL
-    ps = price * SHARES_BN / REV_BN
+    ps = price * SHARES_ISSUED_BN / REV_BN
     dy_pct = DPS / price * 100
     payout = DPS / EPS * 100
     ev_b = mcap_b + NET_DEBT_BN
@@ -139,7 +141,7 @@ def main():
     # Update refPrice + price-derived peer-chart data in FY section
     if "FY" in dj:
         dj["FY"]["refPrice"] = price
-        dj["FY"]["kijaPBPS"] = [round(price / BVPS, 2), round(price * SHARES_BN / REV_BN, 2)]
+        dj["FY"]["kijaPBPS"] = [round(price / BVPS, 2), round(price * SHARES_ISSUED_BN / REV_BN, 2)]
         dj["FY"]["dmasPBPS"] = [round(dprice / DMAS_BVPS, 2), round(dprice * DMAS_SHARES_BN / DMAS_REV_BN, 2)]
         dj["FY"]["dmas"] = {
             "price": dprice,
@@ -181,7 +183,7 @@ def main():
         kpv = dj["KP"]["val"]
         chg = price - prev_price
         chg_pct = (chg / prev_price * 100) if prev_price else 0
-        mcap = price * SHARES_BN / 1000
+        mcap = price * SHARES_ISSUED_BN / 1000
         pb = price / BVPS
         pe = price / EPS
         dy = DPS / price * 100
@@ -225,37 +227,37 @@ def main():
 
     # Keep KEYP rows in sync (all languages): range / 52w-change / YTD + price-derived rows
     chg52 = (price / first_close - 1) * 100 if first_close else 0.0
-    ytd = (price - 210) / 210 * 100
+    ytd = (price - YTD_BASE) / YTD_BASE * 100
     range_labels = {"en": "52-week range", "id": "Kisaran 52 minggu", "zh": "52 周区间"}
     chg_labels = {"en": "52-week change / YTD 2026", "id": "Perubahan 52-minggu / YTD 2026", "zh": "52周涨跌 / 2026 年内"}
     if "KEYP" in dj:
         derived = {
             "en": {
                 0:  ["Delayed price", f"{price}.0 IDR ({chg_pct:+.1f}%); prev close {prev_price}.0", f"IDX close {date_str}; Yahoo Finance"],
-                1:  ["Market capitalization", f"{mcap_tn:.2f} tn IDR @ {price}", "Recalculated at latest close; 20.59 bn weighted shares"],
+                1:  ["Market capitalization", f"{mcap_tn:.2f} tn IDR @ {price}", "Recalculated at latest close; 20.82 bn issued shares"],
                 7:  ["P/E (FY25 audited)", f"{pe:.1f}x", f"{price} / {EPS:.2f} on FY25; TTM ≈{price/EPS_TTM:.1f}x on EPS {EPS_TTM:.2f}"],
                 8:  ["Price / book", f"{pb_p:.2f}x", f"Parent BVPS {BVPS} (9M26); {pb_t:.2f}x total equity {BVPS_TOTAL}"],
-                9:  ["Price / sales", f"{ps:.2f}x", f"{price} × {SHARES_BN} / FY25 revenue {REV_BN:,.1f}".replace(",", ",")],
+                9:  ["Price / sales", f"{ps:.2f}x", f"{price} × {SHARES_ISSUED_BN} / FY25 revenue {REV_BN:,.1f}".replace(",", ",")],
                 10: ["EV / EV-EBITDA (FY25)", f"≈ {ev_b/1000:.2f} tn / ~{ev_ebitda:.1f}x", f"EV = mcap {mcap_tn:.2f}tn + net debt 1.71tn (9M26); FY25 EBITDA {EBITDA_BN:,.1f}".replace(",", ",")],
                 11: ["Dividend", f"{DPS} IDR; yield {dy_pct:.1f}%; payout {payout:.1f}%", "Yahoo; ex-div 17 Jun 2026; payout = 2.03 / 20.55"],
                 16: ["Avg daily volume", f"{avgvol20:.1f}M (20d)", "Yahoo, 20-day average"],
             },
             "id": {
                 0:  ["Harga tertunda", f"{price},0 IDR ({chg_pct:+.1f}%); penutupan sebelumnya {prev_price},0", f"IDX tutup {date_str}; Yahoo Finance"],
-                1:  ["Kapitalisasi pasar", f"{mcap_tn:.2f} tn Rp @ {price}", "Dihitung ulang pada penutupan terbaru; 20,59 miliar saham tertimbang"],
+                1:  ["Kapitalisasi pasar", f"{mcap_tn:.2f} tn Rp @ {price}", "Dihitung ulang pada penutupan terbaru; 20,82 miliar saham diterbitkan"],
                 7:  ["P/E (FY25 audit)", f"{pe:.1f}x".replace(".", ","), f"{price} / 20,55 (FY25); TTM ≈{(price/EPS_TTM):.1f}x pada EPS 9,96".replace(".", ",")],
                 8:  ["Harga / buku", f"{pb_p:.2f}x".replace(".", ","), f"BVPS induk {BVPS:.1f} (9M26); {pb_t:.2f}x ekuitas total {BVPS_TOTAL}".replace(".", ",")],
-                9:  ["Harga / penjualan", f"{ps:.2f}x".replace(".", ","), f"{price} × {SHARES_BN} / pendapatan FY25 5.149,4"],
+                9:  ["Harga / penjualan", f"{ps:.2f}x".replace(".", ","), f"{price} × {SHARES_ISSUED_BN} / pendapatan FY25 5.149,4"],
                 10: ["EV / EV-EBITDA (FY25)", f"≈ {ev_b/1000:.2f} triliun / ~{ev_ebitda:.1f}x".replace(".", ","), f"EV = kapitalisasi {mcap_tn:.2f}tn + utang bersih 1,71tn (9M26); EBITDA FY25 1.735,5"],
                 11: ["Dividen", f"2,03 IDR; imbal hasil {dy_pct:.1f}%; payout {payout:.1f}%".replace(".", ","), "Yahoo; ex-div 17 Jun 2026; payout = 2,03 / 20,55"],
                 16: ["Volume harian rata-rata", f"{avgvol20:.1f} juta (20h)".replace(".", ","), "Yahoo, rata-rata 20 hari"],
             },
             "zh": {
                 0:  ["延迟价", f"{price}.0 盾（{chg_pct:+.1f}%）；昨收 {prev_price}.0", f"IDX {date_str} 收盘；Yahoo Finance"],
-                1:  ["市值", f"{mcap_tn:.2f} 万亿盾 @{price}", "按最新收盘重算；加权股本 20.59B"],
+                1:  ["市值", f"{mcap_tn:.2f} 万亿盾 @{price}", "按最新收盘重算；已发行股本 20.82B"],
                 7:  ["市盈率（FY25 审计）", f"{pe:.1f}x", f"{price} / 20.55（FY25）；TTM 市盈率约 {price/EPS_TTM:.1f}x（EPS 9.96）"],
                 8:  ["市净率", f"{pb_p:.2f}x", f"母公司 BVPS {BVPS}（9M26）；总权益 {BVPS_TOTAL} 对应 {pb_t:.2f}x"],
-                9:  ["市销率", f"{ps:.2f}x", f"{price} × {SHARES_BN} / FY25 营收 5,149.4"],
+                9:  ["市销率", f"{ps:.2f}x", f"{price} × {SHARES_ISSUED_BN} / FY25 营收 5,149.4"],
                 10: ["EV / EV-EBITDA（FY25）", f"≈ {ev_b/1000:.2f} 万亿 / ~{ev_ebitda:.1f}x", f"EV = 市值 {mcap_tn:.2f} 万亿 + 净负债 1.71 万亿（9M26）；FY25 EBITDA 1,735.5"],
                 11: ["股息", f"每股 {DPS} 盾；股息率 {dy_pct:.1f}%；派息率 {payout:.1f}%", "Yahoo；除息日 2026-06-17；派息率 = 2.03 / 20.55"],
                 16: ["日均成交量", f"{avgvol20/100:.3f} 亿股（20 日）", "Yahoo，20 日平均"],
@@ -339,13 +341,13 @@ def main():
                 # P/E (FY25 EPS)
                 peers[1][1] = _f(price / EPS, 1, dec)
                 # P/S (FY25 revenue)
-                peers[2][1] = _f(price * SHARES_BN / REV_BN, 2, dec)
+                peers[2][1] = _f(price * SHARES_ISSUED_BN / REV_BN, 2, dec)
                 # Dividend yield
                 dy = _f(DPS / price * 100, 1, dec)
                 peers[3][1] = ("约 " if lang == "zh" else "~") + dy + "%"
-                # YTD 2026 (base 210, end-2025 close)
-                ytd = round((price - 210) / 210 * 100)
-                peers[5][1] = f"{ytd}% (210 → {price})" if lang != "zh" else f"{ytd}%（210 → {price}）"
+                # YTD 2026 (base 181.1, 2025-12-30 close)
+                ytd = round((price - YTD_BASE) / YTD_BASE * 100)
+                peers[5][1] = f"{ytd}% ({YTD_BASE} → {price})" if lang != "zh" else f"{ytd}%（{YTD_BASE} → {price}）"
                 # DMAS column (col 2), live price-derived
                 # P/B (parent BVPS)
                 peers[0][2] = _f(dprice / DMAS_BVPS, 2, dec)
