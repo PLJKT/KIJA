@@ -834,15 +834,15 @@
      "l": "Market cap",
      "v": 2.2,
      "u": "IDR tn",
-     "d": "2.21T at 106",
+     "d": "2.25T at 108",
      "c": "flat"
     },
     {
-     "l": "Price (2026-12-17)",
-     "v": 106,
+     "l": "Price (2026-12-18)",
+     "v": 108,
      "u": "IDR",
-     "d": "-1 (-0.9%)",
-     "c": "dn"
+     "d": "+2 (+1.9%)",
+     "c": "up"
     },
     {
      "l": "52-week range",
@@ -853,23 +853,23 @@
     },
     {
      "l": "P/B",
-     "v": "0.35x",
+     "v": "0.36x",
      "u": "",
-     "d": "0.35x parent BVPS 302.4",
+     "d": "0.36x parent BVPS 302.4",
      "c": "flat"
     },
     {
      "l": "P/E (FY25 EPS 20.55)",
-     "v": 5.2,
+     "v": 5.3,
      "u": "x",
-     "d": "5.2x on FY25 EPS 20.55",
+     "d": "5.3x on FY25 EPS 20.55",
      "c": "flat"
     },
     {
      "l": "Dividend yield",
      "v": 1.9,
      "u": "%",
-     "d": "DPS 2.03 / 106",
+     "d": "DPS 2.03 / 108",
      "c": "flat"
     }
    ],
@@ -878,15 +878,15 @@
      "l": "Kapitalisasi pasar",
      "v": 2.2,
      "u": "Rp tn",
-     "d": "2.21T di 106",
+     "d": "2.25T di 108",
      "c": "flat"
     },
     {
-     "l": "Harga (2026-12-17)",
-     "v": 106,
+     "l": "Harga (2026-12-18)",
+     "v": 108,
      "u": "IDR",
-     "d": "-1 (-0.9%)",
-     "c": "dn"
+     "d": "+2 (+1.9%)",
+     "c": "up"
     },
     {
      "l": "Kisaran 52 minggu",
@@ -897,23 +897,23 @@
     },
     {
      "l": "P/B",
-     "v": "0,35x",
+     "v": "0,36x",
      "u": "",
-     "d": "0.35x BVPS induk 302.4",
+     "d": "0.36x BVPS induk 302.4",
      "c": "flat"
     },
     {
      "l": "P/E (EPS FY25 20.55)",
-     "v": 5.2,
+     "v": 5.3,
      "u": "x",
-     "d": "5.2x EPS FY25 20.55",
+     "d": "5.3x EPS FY25 20.55",
      "c": "flat"
     },
     {
      "l": "Imbal hasil dividen",
      "v": 1.9,
      "u": "%",
-     "d": "DPS 2.03 / 106",
+     "d": "DPS 2.03 / 108",
      "c": "flat"
     }
    ],
@@ -922,15 +922,15 @@
      "l": "市值",
      "v": 2.2,
      "u": "万亿盾",
-     "d": "2.21T @ 106",
+     "d": "2.25T @ 108",
      "c": "flat"
     },
     {
-     "l": "股价 (2026-12-17)",
-     "v": 106,
+     "l": "股价 (2026-12-18)",
+     "v": 108,
      "u": "盾",
-     "d": "-1 (-0.9%)",
-     "c": "dn"
+     "d": "+2 (+1.9%)",
+     "c": "up"
     },
     {
      "l": "52 周区间",
@@ -941,23 +941,23 @@
     },
     {
      "l": "市净率",
-     "v": "0.35x",
+     "v": "0.36x",
      "u": "",
-     "d": "0.35x 母公司 BVPS 302.4",
+     "d": "0.36x 母公司 BVPS 302.4",
      "c": "flat"
     },
     {
      "l": "市盈率（FY25 EPS 20.55）",
-     "v": 5.2,
+     "v": 5.3,
      "u": "x",
-     "d": "5.2x FY25 EPS 20.55",
+     "d": "5.3x FY25 EPS 20.55",
      "c": "flat"
     },
     {
      "l": "股息率",
      "v": 1.9,
      "u": "%",
-     "d": "每股 2.03 / 106",
+     "d": "每股 2.03 / 108",
      "c": "flat"
     }
    ]
@@ -3824,7 +3824,7 @@
    216,
    159,
    108,
-   106
+   108
   ],
   "vol": [
    139.8,
@@ -4527,7 +4527,7 @@
    "stats": [
     [
      "Price / date",
-     "106.0 IDR · 2026-12-17 (Yahoo Finance)"
+     "108.0 IDR · 2026-12-18 (Yahoo Finance)"
     ],
     [
      "Shares outstanding",
@@ -4547,19 +4547,19 @@
     ],
     [
      "Beta (5Y) / RSI",
-     "0.25 / 39.5"
+     "0.25 / 42.9"
     ],
     [
      "50-DMA / 200-DMA",
-     "116.7 / 149.9"
+     "115.9 / 149.3"
     ],
     [
      "Avg daily volume (20d)",
-     "74.6M shares"
+     "73.4M shares"
     ],
     [
-     "Daily turnover (12/17)",
-     "≈ 1.9B IDR · 17.5M shares (2026-12-17, Yahoo)"
+     "Daily turnover (12/18)",
+     "≈ 3.1B IDR · 28.5M shares (2026-12-18, Yahoo)"
     ],
     [
      "Next earnings",
@@ -4580,29 +4580,29 @@
    "peers": [
     [
      "P/B (x)",
-     "0.35",
-     "1.12",
+     "0.36",
+     "1.13",
      "0.21",
-     "0.34"
+     "0.35"
     ],
     [
      "P/E (x)",
-     "5.2",
-     "9.2",
-     "31.1",
-     "9.2"
+     "5.3",
+     "9.3",
+     "31.4",
+     "9.5"
     ],
     [
      "P/S (x)",
-     "0.43",
-     "5.63",
-     "2.19",
-     "0.50"
+     "0.44",
+     "5.71",
+     "2.21",
+     "0.52"
     ],
     [
      "Dividend yield",
      "~1.9%",
-     "~10.8%",
+     "~10.6%",
      "0%",
      "0%"
     ],
@@ -4615,10 +4615,10 @@
     ],
     [
      "YTD 2026 price",
-     "-50% (210.0 → 106)",
-     "19% (129 → 153)",
-     "-13% (111 → 97)",
-     "-23% (575 → 444)"
+     "-49% (210.0 → 108)",
+     "20% (129 → 155)",
+     "-12% (111 → 98)",
+     "-20% (575 → 458)"
     ]
    ],
    "analystsH": [
@@ -4634,7 +4634,7 @@
      "Buy",
      "250",
      "18 Aug 2026",
-     "SOTP; +136% vs 106"
+     "SOTP; +131% vs 108"
     ],
     [
      "Sucor Sekuritas (earlier)",
@@ -4693,7 +4693,7 @@
    "stats": [
     [
      "Harga / tanggal",
-     "106,0 IDR · 2026-12-17 (Yahoo Finance)"
+     "108,0 IDR · 2026-12-18 (Yahoo Finance)"
     ],
     [
      "Saham beredar",
@@ -4713,19 +4713,19 @@
     ],
     [
      "Beta (5Y) / RSI",
-     "0,25 / 39,5"
+     "0,25 / 42,9"
     ],
     [
      "50-DMA / 200-DMA",
-     "116,7 / 149,9"
+     "115,9 / 149,3"
     ],
     [
      "Volume harian rata-rata (20d)",
-     "74,6 juta saham"
+     "73,4 juta saham"
     ],
     [
-     "Nilai transaksi (12/17)",
-     "≈ 1,9B IDR · 17,5 juta saham (2026-12-17, Yahoo)"
+     "Nilai transaksi (12/18)",
+     "≈ 3,1B IDR · 28,5 juta saham (2026-12-18, Yahoo)"
     ],
     [
      "Laporan keuangan berikutnya",
@@ -4746,29 +4746,29 @@
    "peers": [
     [
      "P/B (x)",
-     "0,35",
-     "1,12",
+     "0,36",
+     "1,13",
      "0,21",
-     "0,34"
+     "0,35"
     ],
     [
      "P/E (x)",
-     "5,2",
-     "9,2",
-     "31,1",
-     "9,2"
+     "5,3",
+     "9,3",
+     "31,4",
+     "9,5"
     ],
     [
      "P/S (x)",
-     "0,43",
-     "5,63",
-     "2,19",
-     "0,50"
+     "0,44",
+     "5,71",
+     "2,21",
+     "0,52"
     ],
     [
      "Imbal hasil dividen",
      "~1,9%",
-     "~10,8%",
+     "~10,6%",
      "0%",
      "0%"
     ],
@@ -4781,10 +4781,10 @@
     ],
     [
      "Perubahan harga YTD 2026",
-     "-50% (210.0 → 106)",
-     "19% (129 → 153)",
-     "-13% (111 → 97)",
-     "-23% (575 → 444)"
+     "-49% (210.0 → 108)",
+     "20% (129 → 155)",
+     "-12% (111 → 98)",
+     "-20% (575 → 458)"
     ]
    ],
    "analystsH": [
@@ -4800,7 +4800,7 @@
      "Buy",
      "250",
      "18 Agu 2026",
-     "SOTP; +136% vs 106"
+     "SOTP; +131% vs 108"
     ],
     [
      "Sucor Sekuritas (lebih awal)",
@@ -4859,7 +4859,7 @@
    "stats": [
     [
      "股价 / 日期",
-     "106.0 盾 · 2026-12-17 (Yahoo Finance)"
+     "108.0 盾 · 2026-12-18 (Yahoo Finance)"
     ],
     [
      "总股本",
@@ -4879,19 +4879,19 @@
     ],
     [
      "Beta（5Y）/ RSI",
-     "0.25 / 39.5"
+     "0.25 / 42.9"
     ],
     [
      "50 日均线 / 200 日均线",
-     "116.7 / 149.9"
+     "115.9 / 149.3"
     ],
     [
      "20 日均成交量",
-     "0.746 亿股"
+     "0.734 亿股"
     ],
     [
-     "单日成交额（12-17）",
-     "约 1.9B 盾 · 0.17 亿股（2026-12-17，Yahoo）"
+     "单日成交额（12-18）",
+     "约 3.1B 盾 · 0.28 亿股（2026-12-18，Yahoo）"
     ],
     [
      "下一财报日",
@@ -4912,29 +4912,29 @@
    "peers": [
     [
      "市净率（x）",
-     "0.35",
-     "1.12",
+     "0.36",
+     "1.13",
      "0.21",
-     "0.34"
+     "0.35"
     ],
     [
      "市盈率（x）",
-     "5.2",
-     "9.2",
-     "31.1",
-     "9.2"
+     "5.3",
+     "9.3",
+     "31.4",
+     "9.5"
     ],
     [
      "市销率（x）",
-     "0.43",
-     "5.63",
-     "2.19",
-     "0.50"
+     "0.44",
+     "5.71",
+     "2.21",
+     "0.52"
     ],
     [
      "股息率",
      "约 1.9%",
-     "约 10.8%",
+     "约 10.6%",
      "0%",
      "0%"
     ],
@@ -4947,10 +4947,10 @@
     ],
     [
      "2026 年至今股价",
-     "-50%（210.0 → 106）",
-     "19%（129 → 153）",
-     "-13%（111 → 97）",
-     "-23%（575 → 444）"
+     "-49%（210.0 → 108）",
+     "20%（129 → 155）",
+     "-12%（111 → 98）",
+     "-20%（575 → 458）"
     ]
    ],
    "analystsH": [
@@ -4966,7 +4966,7 @@
      "买入",
      "250",
      "2026-08-18",
-     "SOTP；较 106 有 +136% 空间"
+     "SOTP；较 108 有 +131% 空间"
     ],
     [
      "Sucor Sekuritas（早期）",
@@ -5723,12 +5723,12 @@
    "rows": [
     [
      "Delayed price",
-     "106.0 IDR (-0.9%); prev close 107.0",
-     "IDX close 2026-12-17; Yahoo Finance"
+     "108.0 IDR (+1.9%); prev close 106.0",
+     "IDX close 2026-12-18; Yahoo Finance"
     ],
     [
      "Market capitalization",
-     "2.21 tn IDR @ 106",
+     "2.25 tn IDR @ 108",
      "Recalculated at latest close; 20.82 bn issued shares"
     ],
     [
@@ -5758,23 +5758,23 @@
     ],
     [
      "P/E (FY25 audited)",
-     "5.2x",
-     "106 / 20.55 on FY25; TTM ≈10.6x on EPS 9.96"
+     "5.3x",
+     "108 / 20.55 on FY25; TTM ≈10.8x on EPS 9.96"
     ],
     [
      "Price / book",
-     "0.35x",
-     "Parent BVPS 302.4 (9M26); 0.27x total equity 389.2"
+     "0.36x",
+     "Parent BVPS 302.4 (9M26); 0.28x total equity 389.2"
     ],
     [
      "Price / sales",
-     "0.43x",
-     "106 × 20.82 / FY25 revenue 5,149.4"
+     "0.44x",
+     "108 × 20.82 / FY25 revenue 5,149.4"
     ],
     [
      "EV / EV-EBITDA (FY25)",
-     "≈ 3.92 tn / ~2.3x",
-     "EV = mcap 2.21tn + net debt 1.71tn (9M26); FY25 EBITDA 1,735.5"
+     "≈ 3.96 tn / ~2.3x",
+     "EV = mcap 2.25tn + net debt 1.71tn (9M26); FY25 EBITDA 1,735.5"
     ],
     [
      "Dividend",
@@ -5798,12 +5798,12 @@
     ],
     [
      "52-week change / YTD 2026",
-     "-53.1% / -49.5%",
-     "Yahoo; YTD = 210 → 106"
+     "-51.8% / -48.6%",
+     "Yahoo; YTD = 210 → 108"
     ],
     [
      "Avg daily volume",
-     "74.6M (20d)",
+     "73.4M (20d)",
      "Yahoo, 20-day average"
     ],
     [
@@ -5839,12 +5839,12 @@
    "rows": [
     [
      "Harga tertunda",
-     "106,0 IDR (-0.9%); penutupan sebelumnya 107,0",
-     "IDX tutup 2026-12-17; Yahoo Finance"
+     "108,0 IDR (+1.9%); penutupan sebelumnya 106,0",
+     "IDX tutup 2026-12-18; Yahoo Finance"
     ],
     [
      "Kapitalisasi pasar",
-     "2.21 tn Rp @ 106",
+     "2.25 tn Rp @ 108",
      "Dihitung ulang pada penutupan terbaru; 20,82 miliar saham diterbitkan"
     ],
     [
@@ -5874,23 +5874,23 @@
     ],
     [
      "P/E (FY25 audit)",
-     "5,2x",
-     "106 / 20,55 (FY25); TTM ≈10,6x pada EPS 9,96"
+     "5,3x",
+     "108 / 20,55 (FY25); TTM ≈10,8x pada EPS 9,96"
     ],
     [
      "Harga / buku",
-     "0,35x",
-     "BVPS induk 302,4 (9M26); 0,27x ekuitas total 389,2"
+     "0,36x",
+     "BVPS induk 302,4 (9M26); 0,28x ekuitas total 389,2"
     ],
     [
      "Harga / penjualan",
-     "0,43x",
-     "106 × 20.82 / pendapatan FY25 5.149,4"
+     "0,44x",
+     "108 × 20.82 / pendapatan FY25 5.149,4"
     ],
     [
      "EV / EV-EBITDA (FY25)",
-     "≈ 3,92 triliun / ~2,3x",
-     "EV = kapitalisasi 2.21tn + utang bersih 1,71tn (9M26); EBITDA FY25 1.735,5"
+     "≈ 3,96 triliun / ~2,3x",
+     "EV = kapitalisasi 2.25tn + utang bersih 1,71tn (9M26); EBITDA FY25 1.735,5"
     ],
     [
      "Dividen",
@@ -5914,12 +5914,12 @@
     ],
     [
      "Perubahan 52-minggu / YTD 2026",
-     "-53,1% / -49,5%",
-     "Yahoo; YTD = 210 → 106"
+     "-51,8% / -48,6%",
+     "Yahoo; YTD = 210 → 108"
     ],
     [
      "Volume harian rata-rata",
-     "74,6 juta (20h)",
+     "73,4 juta (20h)",
      "Yahoo, rata-rata 20 hari"
     ],
     [
@@ -5955,12 +5955,12 @@
    "rows": [
     [
      "延迟价",
-     "106.0 盾（-0.9%）；昨收 107.0",
-     "IDX 2026-12-17 收盘；Yahoo Finance"
+     "108.0 盾（+1.9%）；昨收 106.0",
+     "IDX 2026-12-18 收盘；Yahoo Finance"
     ],
     [
      "市值",
-     "2.21 万亿盾 @106",
+     "2.25 万亿盾 @108",
      "按最新收盘重算；已发行股本 20.82B"
     ],
     [
@@ -5990,23 +5990,23 @@
     ],
     [
      "市盈率（FY25 审计）",
-     "5.2x",
-     "106 / 20.55（FY25）；TTM 市盈率约 10.6x（EPS 9.96）"
+     "5.3x",
+     "108 / 20.55（FY25）；TTM 市盈率约 10.8x（EPS 9.96）"
     ],
     [
      "市净率",
-     "0.35x",
-     "母公司 BVPS 302.4（9M26）；总权益 389.2 对应 0.27x"
+     "0.36x",
+     "母公司 BVPS 302.4（9M26）；总权益 389.2 对应 0.28x"
     ],
     [
      "市销率",
-     "0.43x",
-     "106 × 20.82 / FY25 营收 5,149.4"
+     "0.44x",
+     "108 × 20.82 / FY25 营收 5,149.4"
     ],
     [
      "EV / EV-EBITDA（FY25）",
-     "≈ 3.92 万亿 / ~2.3x",
-     "EV = 市值 2.21 万亿 + 净负债 1.71 万亿（9M26）；FY25 EBITDA 1,735.5"
+     "≈ 3.96 万亿 / ~2.3x",
+     "EV = 市值 2.25 万亿 + 净负债 1.71 万亿（9M26）；FY25 EBITDA 1,735.5"
     ],
     [
      "股息",
@@ -6030,12 +6030,12 @@
     ],
     [
      "52周涨跌 / 2026 年内",
-     "-53.1% / -49.5%",
-     "Yahoo；YTD = 210 → 106"
+     "-51.8% / -48.6%",
+     "Yahoo；YTD = 210 → 108"
     ],
     [
      "日均成交量",
-     "0.746 亿股（20 日）",
+     "0.734 亿股（20 日）",
      "Yahoo，20 日平均"
     ],
     [
@@ -6700,7 +6700,7 @@
   "sched5y": 1013.5,
   "totD26": 4863.8,
   "cash26": 3153.7,
-  "refPrice": 106,
+  "refPrice": 108,
   "vjan": {
    "m": "Jan-26",
    "c": 228,
@@ -6712,12 +6712,12 @@
    "hi": 112
   },
   "kijaPBPS": [
-   0.35,
-   0.43
+   0.36,
+   0.44
   ],
   "dmasPBPS": [
-   1.12,
-   5.63
+   1.13,
+   5.71
   ],
   "seg24b": [
    [
@@ -6772,8 +6772,8 @@
    "close": 2048.5
   },
   "dmas": {
-   "price": 153,
-   "date": "2026-12-17",
+   "price": 155,
+   "date": "2026-12-18",
    "base": 129,
    "bvps": 137.14,
    "eps": 16.6,
@@ -6782,8 +6782,8 @@
    "dps": 16.5
   },
   "best": {
-   "price": 97,
-   "date": "2026-12-17",
+   "price": 98,
+   "date": "2026-12-18",
    "base": 111,
    "bvps": 461.8,
    "eps": 3.12,
@@ -6792,8 +6792,8 @@
    "dps": 0
   },
   "lpck": {
-   "price": 444,
-   "date": "2026-12-17",
+   "price": 458,
+   "date": "2026-12-18",
    "base": 575,
    "bvps": 1302.2,
    "eps": 48,
@@ -6803,11 +6803,11 @@
   },
   "bestPBPS": [
    0.21,
-   2.19
+   2.21
   ],
   "lpckPBPS": [
-   0.34,
-   0.5
+   0.35,
+   0.52
   ],
   "msCik": 445.1,
   "msKendal": 1079.3,
@@ -7013,11 +7013,11 @@
    },
    {
     "p": "P/E",
-    "x": "Price-to-Earnings ratio — share price divided by earnings per share; how much the market pays per unit of earnings (5.2x at 106 IDR on FY25 EPS)."
+    "x": "Price-to-Earnings ratio — share price divided by earnings per share; how much the market pays per unit of earnings (5.3x at 108 IDR on FY25 EPS)."
    },
    {
     "p": "P/B",
-    "x": "Price-to-Book ratio — share price divided by book value per share; below 1 means the stock trades below its accounting net asset value (0.35x at 106 IDR)."
+    "x": "Price-to-Book ratio — share price divided by book value per share; below 1 means the stock trades below its accounting net asset value (0.36x at 108 IDR)."
    },
    {
     "p": "P/S",
@@ -7213,11 +7213,11 @@
    },
    {
     "p": "Dividend yield",
-    "x": "Dividend Yield — annual dividend per share ÷ share price; the income return from dividends (1.9% at 106 IDR)."
+    "x": "Dividend Yield — annual dividend per share ÷ share price; the income return from dividends (1.9% at 108 IDR)."
    },
    {
     "p": "dividend yield",
-    "x": "Dividend Yield — annual dividend per share ÷ share price; the income return from dividends (1.9% at 106 IDR)."
+    "x": "Dividend Yield — annual dividend per share ÷ share price; the income return from dividends (1.9% at 108 IDR)."
    },
    {
     "p": "net debt",
@@ -7377,7 +7377,7 @@
    },
    {
     "p": "Imbal hasil dividen",
-    "x": "Imbal hasil dividen = dividen per saham ÷ harga saham; imbal hasil dari dividen (1,9% pada 106 IDR)."
+    "x": "Imbal hasil dividen = dividen per saham ÷ harga saham; imbal hasil dari dividen (1,9% pada 108 IDR)."
    },
    {
     "p": "Dewan Komisaris",
@@ -7449,7 +7449,7 @@
    },
    {
     "p": "股息率",
-    "x": "股息率 = 每股股息 ÷ 股价；来自分红的收益回报（1.9%@106 盾）。"
+    "x": "股息率 = 每股股息 ÷ 股价；来自分红的收益回报（1.9%@108 盾）。"
    },
    {
     "p": "归母",
