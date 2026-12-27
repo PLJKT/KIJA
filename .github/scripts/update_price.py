@@ -56,9 +56,9 @@ BEST_DPS = 0
 # LPCK (PT Lippo Cikarang Tbk) audited FY2025 (AR2025)
 LPCK_SHARES_BN = 5.1347
 LPCK_REV_BN = 4519.2
-LPCK_NP_BN = 215.8
+LPCK_NP_BN = 215.8     # FY25 attributable net profit (bn) - P/E basis, matches the page
 BETA5Y = 0.25          # 5-year monthly beta (Yahoo/S&P), shown next to RSI
-DIV_TOTAL_BN = 42.3    # FY25 cash dividends, IDR bn          # FY25 attributable net profit (bn) - P/E basis, matches the page
+DIV_TOTAL_BN = 42.3    # FY25 cash dividends paid, IDR bn    # 42.3 / 423.2 = 10.0% total payout
 LPCK_BVPS = 1302.2
 LPCK_DPS = 0
 
@@ -93,9 +93,12 @@ def completed(rows):
     return rows
 
 
-def n_id(x, dec=1):
-    """1234.56 -> 1.234,56 (Indonesian thousands '.' and decimal ',')."""
-    return f"{x:,.{dec}f}".replace(",", "\u2007").replace(".", ",").replace("\u2007", ".")
+def n_id(x, dec=1, plus=False):
+    """1234.56 -> 1.234,56 (Indonesian thousands '.' and decimal ','); plus keeps a leading '+'."""
+    out = f"{x:,.{dec}f}".replace(",", "\u2007").replace(".", ",").replace("\u2007", ".")
+    if plus and x >= 0:
+        out = "+" + out
+    return out
 
 
 def path(rows):
@@ -247,9 +250,17 @@ def main():
         dj = json.load(f)
 
     # ---------------- monthly window + YTD base, both derived from the 1y series
+    # the year is read from the last bar, never from the wall clock: a run on 1 Jan (before the
+    # first 2027 close) must still compare against the 2026 base, not an empty 2025 window
+    _yr = datetime.fromtimestamp(bars[-1][0], tz=WIB).year
     months = path(bars)   # completed bars only: the forming bar would break the assert below
-    ytd_base = next((m[1] for m in reversed(months)
-                     if m[5] == datetime.now(WIB).year - 1), tech["first_close"])
+    # the base is the last close of _yr - 1, which can sit outside the 1y window (a run on 1 Jan
+    # still needs the 31 Dec close of the year that just ended), so look it up on a 2y series
+    bars2_all, _ = fetch_bars(TICKER, "2y")
+    bars2 = completed(bars2_all)
+    months2 = path(bars2)
+    ytd_base = next((m[1] for m in reversed(months2)
+                     if m[5] == _yr - 1), (bars2[0][1] if bars2 else tech["first_close"]))
     ytd = (price - ytd_base) / ytd_base * 100
     window = months[-12:]
     if "VAL" in dj:
@@ -277,10 +288,10 @@ def main():
                   "shares": LPCK_SHARES_BN, "dps": LPCK_DPS}
     # peer YTD bases come from the same 1y series (last December close of the prior year)
     for key, tk in (("dmas", DMAS_TICKER), ("best", BEST_TICKER), ("lpck", LPCK_TICKER)):
-        rows, _ = fetch_bars(tk, "1y")
+        rows, _ = fetch_bars(tk, "2y")
         mm = path(completed(rows))
         fy[key]["base"] = next((m[1] for m in reversed(mm)
-                                if m[5] == datetime.now(WIB).year - 1), mm[0][1])
+                                if m[5] == _yr - 1), mm[0][1])
         fy[key]["base"] = round(fy[key]["base"])
     fy["kpi"] = {
         "price": price, "prevClose": prev_price, "date": date_str, "chgPct": round(chg_pct, 1),
@@ -340,7 +351,7 @@ def main():
                          if lang == "id" else "20.82 bn shares x {p}".format(p=price))
         cards[1]["v"] = price
         cards[1]["l"] = f"{L['price']} ({date_str})"
-        cards[1]["d"] = (f"{chg:+.0f} ({n_id(chg_pct, 1)}%)" if lang == "id"
+        cards[1]["d"] = (f"{chg:+.0f} ({n_id(chg_pct, 1, plus=True)}%)" if lang == "id"
                          else f"{chg:+.0f} ({chg_pct:+.1f}%)")
         cards[1]["c"] = "up" if chg >= 0 else "dn"
         cards[2]["v"] = tech["lo52"]
@@ -367,7 +378,6 @@ def main():
 
     # ---------------- KEYP rows, matched by label, with the full basis notes
     range_labels = {"en": "52-week range", "id": "Kisaran 52 minggu", "zh": "52 周区间"}
-    _yr = datetime.fromtimestamp(bars[-1][0], tz=WIB).year
     chg_labels = {"en": f"52-week change / YTD {_yr}", "id": f"Perubahan 52-minggu / YTD {_yr}",
                   "zh": f"52周涨跌 / {_yr} 年内"}
     ytd_peer_labels = {"en": f"YTD {_yr} price", "id": f"Perubahan harga YTD {_yr}",
@@ -395,7 +405,7 @@ def main():
         },
         "id": {
             "Harga tertunda": ["Harga tertunda",
-                               f"{n_id(price, 0)},0 IDR ({n_id(chg_pct, 1)}%); penutupan sebelumnya {n_id(prev_price, 0)},0",
+                               f"{n_id(price, 0)},0 IDR ({n_id(chg_pct, 1, plus=True)}%); penutupan sebelumnya {n_id(prev_price, 0)},0",
                                f"IDX tutup {date_str}; Yahoo Finance"],
             "Kapitalisasi pasar": ["Kapitalisasi pasar", f"{n_id(mcap_tn, 2)} tn Rp @ {price}",
                                    f"{price} x 20,82 miliar saham diterbitkan; angka 20,59 miliar adalah "
@@ -552,7 +562,7 @@ def main():
                      f"{d0.day} {MON_ID_F[d0.month - 1] if lang == 'id' else MONTHS_EN[d0.month - 1]} {d0.year}")
             row = [label,
                    {"en": f"Close {price} ({chg_pct:+.1f}%); {lo_txt}; 20d avg vol {vol_txt}",
-                    "id": f"Tutup {price} ({num(chg_pct, 1, dec)}%); {lo_txt}; vol rata-rata 20h {vol_txt}",
+                    "id": f"Tutup {price} ({n_id(chg_pct, 1, plus=True)}%); {lo_txt}; vol rata-rata 20h {vol_txt}",
                     "zh": f"收盘 {price}（{chg_pct:+.1f}%）；{lo_txt}；20 日均量 {vol_txt}"}[lang]]
             ev.append(row)
             v["events_auto_label"] = label

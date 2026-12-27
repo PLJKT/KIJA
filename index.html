@@ -450,7 +450,7 @@ footer a{color:var(--green)}
   <div data-i18n="ft_note"></div>
   <div data-i18n="disc" style="font-size:11px;color:#8a8f98;text-align:center;margin-top:10px;line-height:1.6"></div>
   <div id="data-note" style="font-size:10px;color:#c0392b;text-align:center;margin-top:4px"></div>
-  <div style="font-size:10px;color:#aab0b8;text-align:center;margin-top:6px">v1.23.7</div>
+  <div style="font-size:10px;color:#aab0b8;text-align:center;margin-top:6px">v1.23.8</div>
 </footer>
 
 <script>
@@ -1994,6 +1994,7 @@ for (var lb = 0; lb < langBtns.length; lb++) {
       expandAll();                 // rebuild every block from the token master for this language
       renderStatics();
       renderPage(currentPage());
+      retipGterms();               // re-point glossary tooltips at this language's entries
       if (typeof _renderDataNote === 'function') { _renderDataNote(); }  // keep the fallback notice in-language
     });
   })(langBtns[lb]);
@@ -2030,6 +2031,25 @@ function buildGtermRegex(){
   GTERM_OB = {re: new RegExp(src.join('|'), 'g'), list: list};
   return GTERM_OB;
 }
+function retipGterms(){
+  // a language switch must not keep tooltips built from the previous language's GLOS text:
+  // re-point every existing annotation at this language's entry, and unwrap terms it lacks
+  var G = buildGtermRegex(), list = G.list;
+  var all = document.querySelectorAll('.gterm'), els = [];
+  for (var i = 0; i < all.length; i++) { els.push(all[i]); }
+  for (var k = 0; k < els.length; k++) {
+    var el = els[k];
+    var txt = el.getAttribute('data-gt');
+    if (!txt && el.firstChild && el.firstChild.nodeType === 3) { txt = el.firstChild.nodeValue; }
+    if (txt === null || txt === undefined) { continue; }
+    var best = null;
+    for (var j = 0; j < list.length; j++) {
+      if (list[j].p === txt || new RegExp('^(?:' + list[j].p + ')$', 'i').test(txt)) { best = list[j]; break; }
+    }
+    if (best) { el.setAttribute('data-tip', best.x); }
+    else { el.parentNode.replaceChild(document.createTextNode(txt), el); }
+  }
+}
 function annotateTerms(root){
   var G = buildGtermRegex();
   var rootEl = root || document.body;
@@ -2064,7 +2084,7 @@ function annotateTerms(root){
         parts.push(esc(full));
       } else {
         seen[key] = 1;
-        parts.push('<span class="gterm' + (full.length > 10 ? ' gterm-long' : '') + '" data-gterm="1" data-tip="' + esc(entry.x) + '">' + esc(full) + '<sup class="gterm-q">?</sup></span>');
+        parts.push('<span class="gterm' + (full.length > 10 ? ' gterm-long' : '') + '" data-gterm="1" data-gt="' + esc(full) + '" data-tip="' + esc(entry.x) + '">' + esc(full) + '<sup class="gterm-q">?</sup></span>');
       }
       last = mm.index + full.length;
       if (G.re.lastIndex === mm.index) { G.re.lastIndex = mm.index + full.length; }
@@ -2147,7 +2167,8 @@ function _dateLong(iso){
   return String(+m[3]) + ' ' + (LANG === 'id' ? MON_ID[+m[2] - 1] : MON_EN[+m[2] - 1]) + ' ' + m[1];
 }
 var _KPI_REQUIRED = ['price','date','mcapBn','sharesIssuedBn','eps25','bvps9m','bvpsTotal','dps25',
-  'payoutTotal','rev25','np25','netDebt9m','ebitda25','ytdBase','firstClose','hi52','lo52','windowStart','windowEnd'];
+  'payoutTotal','rev25','np25','netDebt9m','ebitda25','ytdBase','firstClose','hi52','lo52','windowStart','windowEnd',
+  'lpckNP','divTotalBn','beta5y'];
 function _kpiCheck(){
   var K = _kpi(), miss = [];
   for (var i = 0; i < _KPI_REQUIRED.length; i++) {
@@ -2157,6 +2178,7 @@ function _kpiCheck(){
   }
   if (miss.length) {
     try { console.warn('[KIJA] FY.kpi 缺少字段，已回退到内置默认值：' + miss.join(',')); } catch (e) {}
+    DATA_NOTE_KIND = 'kpi';
     DATA_NOTE_REASON = 'FY.kpi 缺字段 ' + miss.join(',');
     _renderDataNote();
   }
@@ -2188,7 +2210,12 @@ function _tokmap(){
             : ('the ' + _dateLong(iso) + ' close of ' + _d1f(px) + ' IDR');
   var _peers = (typeof FY !== 'undefined' && FY) ? [FY.dmas, FY.best, FY.lpck] : [];
   var _pdates = _peers.map(function(o){ return (o && o.date) ? String(o.date) : ''; }).filter(function(x){ return x; });
-  T.PEERDATE = _pdates.length && _pdates.every(function(x){ return x === _pdates[0]; }) ? _pdates[0] : ((_pdates[0] || ''));
+  T.PEERDATE = (function(){
+    var d = _pdates.slice().sort();
+    if (!d.length) { return ''; }
+    for (var i = 1; i < d.length; i++) { if (d[i] !== d[0]) { return d[0] + ' – ' + d[d.length - 1]; } }
+    return d[0];
+  })();
   T.MKB = _dif(mcapB);
   T.MKT = _d2f(mcapB / 1000);
   T.PE = _d1f(px / eps);
@@ -2247,6 +2274,7 @@ function _snapBlock(k){
 }
 function expandAll(){
   _TOKCACHE = null;
+  GTERM_OB = null;             // tooltips are rebuilt in the new language too
   _refreshPx();
   if (typeof LANG === 'undefined') { return; }
   var kl = (typeof DATA_KEYS !== 'undefined') ? DATA_KEYS : [];
@@ -2272,10 +2300,17 @@ function applyData(d){
 }
 var DATA_MODE = 'inline';   // 'live' = data.json 已加载；'inline' = 用内嵌副本
 var DATA_NOTE_REASON = '';
+var DATA_NOTE_KIND = 'fetch';   // 'fetch' = data.json 没拿到；'kpi' = 拿到了但字段不全
 function _renderDataNote(){
   var el = document.getElementById('data-note');
   if (!el) { return; }
   if (!DATA_NOTE_REASON) { el.textContent = ''; return; }
+  if (DATA_NOTE_KIND === 'kpi') {
+    el.textContent = (LANG === 'zh') ? '⚠ 最新 data.json 已加载，但缺少部分字段，个别数值退回内置默认值；详见控制台。'
+      : (LANG === 'id') ? '⚠ data.json terbaru termuat, tetapi sebagian field tidak ada; beberapa angka memakai nilai bawaan. Lihat konsol.'
+      : '⚠ Latest data.json loaded, but some fields are missing; a few figures fall back to bundled defaults. See console.';
+    return;
+  }
   el.textContent = (LANG === 'zh') ? '⚠ 未能拉取最新 data.json，本页显示打包时的内嵌副本；刷新可重试。'
     : (LANG === 'id') ? '⚠ data.json terbaru gagal dimuat; halaman memakai salinan tertanam. Muat ulang untuk mencoba lagi.'
     : '⚠ Latest data.json could not be loaded; showing the copy bundled with this page. Reload to retry.';
@@ -2283,6 +2318,7 @@ function _renderDataNote(){
 function dataFallbackNote(reason){
   DATA_MODE = 'inline';
   try { console.warn('[KIJA] data.json 未加载，使用内嵌副本：' + reason); } catch (e) {}
+  DATA_NOTE_KIND = 'fetch';
   DATA_NOTE_REASON = reason || 'unknown';
   _renderDataNote();
 }
