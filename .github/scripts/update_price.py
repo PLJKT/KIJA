@@ -56,7 +56,9 @@ BEST_DPS = 0
 # LPCK (PT Lippo Cikarang Tbk) audited FY2025 (AR2025)
 LPCK_SHARES_BN = 5.1347
 LPCK_REV_BN = 4519.2
-LPCK_NP_BN = 215.8          # FY25 attributable net profit (bn) - P/E basis, matches the page
+LPCK_NP_BN = 215.8
+BETA5Y = 0.25          # 5-year monthly beta (Yahoo/S&P), shown next to RSI
+DIV_TOTAL_BN = 42.3    # FY25 cash dividends, IDR bn          # FY25 attributable net profit (bn) - P/E basis, matches the page
 LPCK_BVPS = 1302.2
 LPCK_DPS = 0
 
@@ -89,6 +91,11 @@ def completed(rows):
         print(f"note: dropping intraday bar {last_day} (session not closed, {now:%H:%M} WIB)")
         return rows[:-1]
     return rows
+
+
+def n_id(x, dec=1):
+    """1234.56 -> 1.234,56 (Indonesian thousands '.' and decimal ',')."""
+    return f"{x:,.{dec}f}".replace(",", "\u2007").replace(".", ",").replace("\u2007", ".")
 
 
 def path(rows):
@@ -240,7 +247,7 @@ def main():
         dj = json.load(f)
 
     # ---------------- monthly window + YTD base, both derived from the 1y series
-    months = path(bars_all)
+    months = path(bars)   # completed bars only: the forming bar would break the assert below
     ytd_base = next((m[1] for m in reversed(months)
                      if m[5] == datetime.now(WIB).year - 1), tech["first_close"])
     ytd = (price - ytd_base) / ytd_base * 100
@@ -271,7 +278,7 @@ def main():
     # peer YTD bases come from the same 1y series (last December close of the prior year)
     for key, tk in (("dmas", DMAS_TICKER), ("best", BEST_TICKER), ("lpck", LPCK_TICKER)):
         rows, _ = fetch_bars(tk, "1y")
-        mm = path(rows)
+        mm = path(completed(rows))
         fy[key]["base"] = next((m[1] for m in reversed(mm)
                                 if m[5] == datetime.now(WIB).year - 1), mm[0][1])
         fy[key]["base"] = round(fy[key]["base"])
@@ -281,6 +288,7 @@ def main():
         "sharesIssuedBn": SHARES_ISSUED_BN, "sharesWeightedBn": SHARES_BN,
         "eps25": EPS, "epsTtm": EPS_TTM, "bvps9m": BVPS, "bvpsTotal": BVPS_TOTAL,
         "dps25": DPS, "payoutPerShare": round(payout, 1), "payoutTotal": PAYOUT_TOTAL,
+        "divTotalBn": DIV_TOTAL_BN, "lpckNP": LPCK_NP_BN, "beta5y": BETA5Y,
         "rev25": REV_BN, "np25": 423.2, "netDebt9m": NET_DEBT_BN, "ebitda25": EBITDA_BN,
         "pe": round(pe, 1), "pbParent": round(pb_p, 2), "pbTotal": round(pb_t, 2),
         "ps": round(ps, 2), "dy": round(dy_pct, 1), "evBn": round(ev_b, 1),
@@ -328,11 +336,12 @@ def main():
         L = labels[lang]
         cards[0]["v"] = round(mcap_tn, 2)
         cards[0]["d"] = ("20.82B 股 × {p}".format(p=price) if lang == "zh"
-                         else "20.82 bn shares x {p}".format(p=price).replace(".", ",")
+                         else "20,82 miliar saham x {p}".format(p=price)
                          if lang == "id" else "20.82 bn shares x {p}".format(p=price))
         cards[1]["v"] = price
         cards[1]["l"] = f"{L['price']} ({date_str})"
-        cards[1]["d"] = f"{chg:+.0f} ({chg_pct:+.1f}%)"
+        cards[1]["d"] = (f"{chg:+.0f} ({n_id(chg_pct, 1)}%)" if lang == "id"
+                         else f"{chg:+.0f} ({chg_pct:+.1f}%)")
         cards[1]["c"] = "up" if chg >= 0 else "dn"
         cards[2]["v"] = tech["lo52"]
         cards[2]["u"] = f"— {tech['hi52']} {'盾' if lang == 'zh' else 'IDR'}"
@@ -344,21 +353,25 @@ def main():
         cards[3]["u"] = ""
         _pbT_txt = f"{pb_t:.2f}x".replace(".", ",") if lang == "id" else f"{pb_t:.2f}x"
         cards[3]["d"] = (f"母公司 BVPS {BVPS}（9M26）；总权益 BVPS {BVPS_TOTAL} → {_pbT_txt}" if lang == "zh"
-                         else f"BVPS induk {BVPS} (9M26); ekuitas total {BVPS_TOTAL} → {_pbT_txt}" if lang == "id"
+                         else f"BVPS induk {n_id(BVPS, 1)} (9M26); ekuitas total {n_id(BVPS_TOTAL, 1)} → {_pbT_txt}" if lang == "id"
                          else f"parent BVPS {BVPS} (9M26); total equity {BVPS_TOTAL} → {_pbT_txt}")
         cards[4]["v"] = round(pe, 1)
         _ttm = price / EPS_TTM
         cards[4]["d"] = (f"TTM 约 {_ttm:.1f}x（EPS {EPS_TTM:.2f}）" if lang == "zh"
-                         else f"TTM ~{_ttm:.1f}x on EPS {EPS_TTM:.2f}".replace(".", ",")
-                         if lang == "id" else f"TTM ~{_ttm:.1f}x on EPS {EPS_TTM:.2f}")
+                         else f"TTM ~{n_id(_ttm, 1)}x pada EPS {n_id(EPS_TTM, 2)}" if lang == "id"
+                         else f"TTM ~{_ttm:.1f}x on EPS {EPS_TTM:.2f}")
         cards[5]["v"] = round(dy_pct, 1)
         cards[5]["d"] = (f"每股 {DPS} / {price}" if lang == "zh"
+                         else f"DPS {n_id(DPS, 2)} / {price}" if lang == "id"
                          else f"DPS {DPS} / {price}")
 
     # ---------------- KEYP rows, matched by label, with the full basis notes
     range_labels = {"en": "52-week range", "id": "Kisaran 52 minggu", "zh": "52 周区间"}
-    chg_labels = {"en": "52-week change / YTD 2026", "id": "Perubahan 52-minggu / YTD 2026",
-                  "zh": "52周涨跌 / 2026 年内"}
+    _yr = datetime.fromtimestamp(bars[-1][0], tz=WIB).year
+    chg_labels = {"en": f"52-week change / YTD {_yr}", "id": f"Perubahan 52-minggu / YTD {_yr}",
+                  "zh": f"52周涨跌 / {_yr} 年内"}
+    ytd_peer_labels = {"en": f"YTD {_yr} price", "id": f"Perubahan harga YTD {_yr}",
+                       "zh": f"{_yr} 年至今股价"}
     derived = {
         "en": {
             "Delayed price": ["Delayed price", f"{price}.0 IDR ({chg_pct:+.1f}%); prev close {prev_price}.0",
@@ -381,22 +394,31 @@ def main():
             "Avg daily volume": ["Avg daily volume", f"{tech['avgvol20']:.1f}M (20d)", "Yahoo, 20-day average"],
         },
         "id": {
-            "Harga tertunda": ["Harga tertunda", f"{price},0 IDR ({chg_pct:+.1f}%); penutupan sebelumnya {prev_price},0",
+            "Harga tertunda": ["Harga tertunda",
+                               f"{n_id(price, 0)},0 IDR ({n_id(chg_pct, 1)}%); penutupan sebelumnya {n_id(prev_price, 0)},0",
                                f"IDX tutup {date_str}; Yahoo Finance"],
-            "Kapitalisasi pasar": ["Kapitalisasi pasar", f"{mcap_tn:.2f} tn Rp @ {price}".replace(".", ","),
+            "Kapitalisasi pasar": ["Kapitalisasi pasar", f"{n_id(mcap_tn, 2)} tn Rp @ {price}",
                                    f"{price} x 20,82 miliar saham diterbitkan; angka 20,59 miliar adalah "
                                    f"rata-rata tertimbang FY25, hanya untuk EPS"],
-            "P/E (FY25 audit)": ["P/E (FY25 audit)", f"{pe:.1f}x".replace(".", ","),
-                                 f"{price} / {EPS:.2f} EPS induk FY25; TTM ~{price / EPS_TTM:.1f}x pada EPS {EPS_TTM:.2f}".replace(".", ",")],
-            "Harga / buku": ["Harga / buku", f"{pb_p:.2f}x".replace(".", ","),
-                             f"BVPS induk {BVPS} (9M26, 6.295,1 miliar / 20,82 miliar); {pb_t:.2f}x pada BVPS ekuitas total {BVPS_TOTAL}".replace(".", ",")],
-            "Harga / penjualan": ["Harga / penjualan", f"{ps:.2f}x".replace(".", ","),
-                                  f"{price} x 20,82 miliar / pendapatan FY25 {REV_BN:,.1f}".replace(",", ".").replace("..", ".")],
-            "EV / EV-EBITDA (FY25)": ["EV / EV-EBITDA (FY25)", f"~ {ev_b / 1000:.2f} triliun / ~{ev_ebitda:.1f}x".replace(".", ","),
-                                      f"EV = kapitalisasi {mcap_tn:.2f} tn + utang bersih {NET_DEBT_BN / 1000:.2f} tn (9M26); FY25 EBITDA {EBITDA_BN:,.1f}".replace(",", ".")],
-            "Dividen": ["Dividen", f"{DPS} IDR; imbal hasil {dy_pct:.1f}%; payout {payout:.1f}% / {PAYOUT_TOTAL:.1f}%".replace(".", ","),
-                        f"payout {DPS}/{EPS} = {payout:.1f}% per saham; dividen total 42,3 miliar / laba induk 423,2 miliar = {PAYOUT_TOTAL:.1f}%; ex-div 17 Jun 2026".replace(".", ",")],
-            "Volume harian rata-rata": ["Volume harian rata-rata", f"{tech['avgvol20']:.1f} juta (20h)".replace(".", ","),
+            "P/E (FY25 audit)": ["P/E (FY25 audit)", f"{n_id(pe, 1)}x",
+                                 f"{price} / {n_id(EPS, 2)} EPS induk FY25; TTM ~{n_id(price / EPS_TTM, 1)}x "
+                                 f"pada EPS {n_id(EPS_TTM, 2)}"],
+            "Harga / buku": ["Harga / buku", f"{n_id(pb_p, 2)}x",
+                             f"BVPS induk {n_id(BVPS, 1)} (9M26, {n_id(6295.1, 1)} miliar / 20,82 miliar); "
+                             f"{n_id(pb_t, 2)}x pada BVPS ekuitas total {n_id(BVPS_TOTAL, 1)}"],
+            "Harga / penjualan": ["Harga / penjualan", f"{n_id(ps, 2)}x",
+                                  f"{price} x 20,82 miliar / pendapatan FY25 {n_id(REV_BN, 1)}"],
+            "EV / EV-EBITDA (FY25)": ["EV / EV-EBITDA (FY25)",
+                                      f"~ {n_id(ev_b / 1000, 2)} triliun / ~{n_id(ev_ebitda, 1)}x",
+                                      f"EV = kapitalisasi {n_id(mcap_tn, 2)} triliun + utang bersih "
+                                      f"{n_id(NET_DEBT_BN / 1000, 2)} triliun (9M26); FY25 EBITDA {n_id(EBITDA_BN, 1)}"],
+            "Dividen": ["Dividen",
+                        f"{n_id(DPS, 2)} IDR; imbal hasil {n_id(dy_pct, 1)}%; payout {n_id(payout, 1)}% / "
+                        f"{n_id(PAYOUT_TOTAL, 1)}%",
+                        f"payout {n_id(DPS, 2)}/{n_id(EPS, 2)} = {n_id(payout, 1)}% per saham; dividen total "
+                        f"{n_id(42.3, 1)} miliar / laba induk {n_id(423.2, 1)} miliar = {n_id(PAYOUT_TOTAL, 1)}%; "
+                        f"ex-div 17 Jun 2026"],
+            "Volume harian rata-rata": ["Volume harian rata-rata", f"{n_id(tech['avgvol20'], 1)} juta (20h)",
                                         "Yahoo, rata-rata 20 hari"],
         },
         "zh": {
@@ -427,7 +449,8 @@ def main():
             if row[0] == range_labels[lang]:
                 row[1] = f"{tech['lo52']}-{tech['hi52']} {unit}"
                 touched += 1
-            elif row[0] == chg_labels[lang]:
+            elif str(row[0]).startswith(chg_labels[lang].split("/")[0].strip()) or row[0] == chg_labels[lang]:
+                row[0] = chg_labels[lang]          # label year follows the last bar, not a frozen "2026"
                 row[1] = f"{chg52:+.1f}% / {ytd:+.1f}%".replace(".", dec)
                 sep = "；" if lang == "zh" else "; "
                 row[2] = (f"Yahoo{sep}52w base {tech['first_close']:.1f} ({tech['first_date']})"
@@ -462,7 +485,7 @@ def main():
             if row[0] == stats_key[lang]:
                 row[1] = f"{price}{dec}0 {unit} · {date_str} (Yahoo Finance)"
             elif row[0] == tech_keys[lang]["rsi"]:
-                row[1] = num(tech["rsi"], 1, dec)
+                row[1] = f"{num(BETA5Y, 2, dec)} / {num(tech['rsi'], 1, dec)}"
             elif row[0] == tech_keys[lang]["dma"]:
                 row[1] = f"{num(tech['dma50'], 1, dec)} / {num(tech['dma200'], 1, dec)}"
             elif row[0] == tech_keys[lang]["vol"]:
@@ -488,8 +511,10 @@ def main():
             peers[2][1] = num(ps, 2, dec)
             peers[3][1] = ("约 " if lang == "zh" else "~") + num(dy_pct, 1, dec) + "%"
             kitd = round((price - ytd_base) / ytd_base * 100)
-            peers[5][1] = (f"{kitd}%（{ytd_base:.0f} → {price}）" if lang == "zh"
-                           else f"{kitd}% ({ytd_base:.0f} → {price})")
+            peers[5][0] = ytd_peer_labels[lang]
+            kitd_l = (price - ytd_base) / ytd_base * 100
+            peers[5][1] = (f"{num(kitd_l, 1, dec)}%（{ytd_base:.0f} → {price}）" if lang == "zh"
+                           else f"{num(kitd_l, 1, dec)}% ({ytd_base:.0f} → {price})")
             for col, (px, bvps, eps, rev, sh, dps, base) in enumerate((
                     (dprice, DMAS_BVPS, DMAS_EPS, DMAS_REV_BN, DMAS_SHARES_BN, DMAS_DPS, fy["dmas"]["base"]),
                     (bprice, BEST_BVPS, BEST_EPS, BEST_REV_BN, BEST_SHARES_BN, BEST_DPS, fy["best"]["base"]),
@@ -498,34 +523,20 @@ def main():
                 peers[1][col] = num(px / eps, 1, dec)
                 peers[2][col] = num(px * sh / rev, 2, dec)
                 peers[3][col] = "0%" if dps == 0 else ("约 " if lang == "zh" else "~") + num(dps / px * 100, 1, dec) + "%"
-                ptd = round((px - base) / base * 100)
-                peers[5][col] = (f"{ptd}%（{base} → {px}）" if lang == "zh" else f"{ptd}% ({base} → {px})")
+                ptd = (px - base) / base * 100
+                peers[5][col] = (f"{num(ptd, 1, dec)}%（{base} → {px}）" if lang == "zh"
+                                 else f"{num(ptd, 1, dec)}% ({base} → {px})")
         if v.get("analysts"):
             if lang == "zh":
                 v["analysts"][0][4] = f"SOTP；较 {price} 有 +{upside}% 空间"
             else:
                 v["analysts"][0][4] = f"SOTP; +{upside}% vs {price}"
-        # event log: append one row per new trading day, keep the last six
+        # event log: exactly one auto "latest close" row, refreshed in place; manual rows are never dropped
         ev = v.get("events")
-        if ev and v.get("events_last") == date_str:
-            # same session as last run: refresh the wording in place (no duplicate row)
-            MON_ID_F2 = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"]
-            d0b = datetime.strptime(date_str, "%Y-%m-%d")
-            _lb = (date_str if lang == "zh" else
-                   f"{d0b.day} {MON_ID_F2[d0b.month - 1] if lang == 'id' else MONTHS_EN[d0b.month - 1]} {d0b.year}")
-            _lb2 = datetime.strptime(tech["lo_date"], "%Y-%m-%d")
-            _ls = (f"{_lb2.day:02d} " + (MON_ID_F2 if lang == "id" else MONTHS_EN)[_lb2.month - 1])
-            _lo = {"en": f"52-wk low {tech['lo52']} on {_ls}",
-                   "id": f"terendah 52 minggu {tech['lo52']} pada {_ls}",
-                   "zh": f"52 周低点 {tech['lo52']}（{tech['lo_date'][5:]}）"}[lang]
-            _vo = (f"{tech['avgvol20'] / 100:.3f} 亿股" if lang == "zh"
-                   else num(tech["avgvol20"], 1, "," if lang == "id" else ".") +
-                   (" juta saham" if lang == "id" else "M shares"))
-            ev[-1] = [_lb,
-                      {"en": f"Close {price} ({chg_pct:+.1f}%); {_lo}; 20d avg vol {_vo}",
-                       "id": f"Tutup {price} ({num(chg_pct, 1, ',')}%); {_lo}; vol rata-rata 20h {_vo}",
-                       "zh": f"收盘 {price}（{chg_pct:+.1f}%）；{_lo}；20 日均量 {_vo}"}[lang]]
-        if ev and v.get("events_last") != date_str:
+        if ev:
+            prev_auto = v.get("events_auto_label")
+            if prev_auto:
+                ev[:] = [r for r in ev if r[0] != prev_auto]
             _ld = datetime.strptime(tech["lo_date"], "%Y-%m-%d")
             _ld_s = (f"{_ld.day:02d} " +
                      (["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"]
@@ -544,9 +555,9 @@ def main():
                     "id": f"Tutup {price} ({num(chg_pct, 1, dec)}%); {lo_txt}; vol rata-rata 20h {vol_txt}",
                     "zh": f"收盘 {price}（{chg_pct:+.1f}%）；{lo_txt}；20 日均量 {vol_txt}"}[lang]]
             ev.append(row)
-            del ev[:-6]
+            v["events_auto_label"] = label
             v["events_last"] = date_str
-            print(f"VTXT.{lang}: appended event {date_str}")
+            print(f"VTXT.{lang}: auto close row {label} refreshed; {len(ev)} rows kept")
 
     # ---------------- inline mirror inside index.html
     with open(HTML_FILE, "r", encoding="utf-8-sig") as f:

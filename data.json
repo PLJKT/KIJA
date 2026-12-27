@@ -878,14 +878,14 @@
      "l": "Kapitalisasi pasar",
      "v": 2.17,
      "u": "Rp tn",
-     "d": "20,82 bn shares x 104",
+     "d": "20,82 miliar saham x 104",
      "c": "flat"
     },
     {
      "l": "Harga (2026-12-23)",
      "v": 104,
      "u": "IDR",
-     "d": "-4 (-3.7%)",
+     "d": "-4 (-3,7%)",
      "c": "dn"
     },
     {
@@ -899,21 +899,21 @@
      "l": "P/B",
      "v": "0,34x",
      "u": "",
-     "d": "BVPS induk 302.4 (9M26); ekuitas total 389.2 → 0,27x",
+     "d": "BVPS induk 302,4 (9M26); ekuitas total 389,2 → 0,27x",
      "c": "flat"
     },
     {
-     "l": "P/E (EPS FY25 20.55)",
+     "l": "P/E (EPS FY25 20,55)",
      "v": 5.1,
      "u": "x",
-     "d": "TTM ~10,4x on EPS 9,96",
+     "d": "TTM ~10,4x pada EPS 9,96",
      "c": "flat"
     },
     {
      "l": "Imbal hasil dividen",
      "v": 2.0,
      "u": "%",
-     "d": "DPS 2.03 / 104",
+     "d": "DPS 2,03 / 104",
      "c": "flat"
     }
    ],
@@ -4540,7 +4540,7 @@
     ],
     [
      "Beta (5Y) / RSI",
-     "38.2"
+     "0.25 / 38.2"
     ],
     [
      "50-DMA / 200-DMA",
@@ -4608,10 +4608,10 @@
     ],
     [
      "YTD 2026 price",
-     "-50% (210 → 104)",
-     "19% (129 → 153)",
-     "-14% (111 → 95)",
-     "-23% (575 → 440)"
+     "-50.5% (210 → 104)",
+     "18.6% (129 → 153)",
+     "-14.4% (111 → 95)",
+     "-23.5% (575 → 440)"
     ]
    ],
    "analystsH": [
@@ -4653,6 +4653,10 @@
    ],
    "events": [
     [
+     "Oct–Dec 2025",
+     "Range 180–210; Dec-25 closes 210, market cap ~4.37tn (FY25 annual report)"
+    ],
+    [
      "Jan 2026",
      "Spike: +62% in a week (Katadata), 52-wk high 364 intraday; Sucor projection up to 550"
     ],
@@ -4669,15 +4673,12 @@
      "Rebound: 130 → 216 (Aug) → 159 (30 Sep close)"
     ],
     [
-     "26 Nov 2026",
-     "Close 109 (0.0%); 52-wk low 102 on 04 Nov; 20d avg vol 114.3M shares"
-    ],
-    [
      "23 Dec 2026",
      "Close 104 (-3.7%); 52-wk low 102 on 04 Nov; 20d avg vol 67.7M shares"
     ]
    ],
-   "events_last": "2026-12-23"
+   "events_last": "2026-12-23",
+   "events_auto_label": "23 Dec 2026"
   },
   "id": {
    "statsH": [
@@ -4707,7 +4708,7 @@
     ],
     [
      "Beta (5Y) / RSI",
-     "38,2"
+     "0,25 / 38,2"
     ],
     [
      "50-DMA / 200-DMA",
@@ -4775,10 +4776,10 @@
     ],
     [
      "Perubahan harga YTD 2026",
-     "-50% (210 → 104)",
-     "19% (129 → 153)",
-     "-14% (111 → 95)",
-     "-23% (575 → 440)"
+     "-50,5% (210 → 104)",
+     "18,6% (129 → 153)",
+     "-14,4% (111 → 95)",
+     "-23,5% (575 → 440)"
     ]
    ],
    "analystsH": [
@@ -4820,6 +4821,10 @@
    ],
    "events": [
     [
+     "Okt–Des 2025",
+     "Kisaran 180–210; penutupan Des-25 210, kapitalisasi ~4,37 triliun (laporan tahunan FY25)"
+    ],
+    [
      "Jan 2026",
      "Lonjakan: +62% sepekan (Katadata), tertinggi 52 minggu 364 intraday; proyeksi Sucor hingga 550"
     ],
@@ -4836,15 +4841,12 @@
      "Pemulihan: 130 → 216 (Agu) → 159 (tutup 30 Sep)"
     ],
     [
-     "26 Nov 2026",
-     "Tutup 109 (0,0%); terendah 52 minggu 102 pada 04 Nov; vol rata-rata 20h 114,3 juta saham"
-    ],
-    [
      "23 Des 2026",
      "Tutup 104 (-3,7%); terendah 52 minggu 102 pada 04 Nov; vol rata-rata 20h 67,7 juta saham"
     ]
    ],
-   "events_last": "2026-12-23"
+   "events_last": "2026-12-23",
+   "events_auto_label": "23 Des 2026"
   },
   "zh": {
    "statsH": [
@@ -4874,7 +4876,7 @@
     ],
     [
      "Beta（5Y）/ RSI",
-     "38.2"
+     "0.25 / 38.2"
     ],
     [
      "50 日均线 / 200 日均线",
@@ -4942,10 +4944,10 @@
     ],
     [
      "2026 年至今股价",
-     "-50%（210 → 104）",
-     "19%（129 → 153）",
-     "-14%（111 → 95）",
-     "-23%（575 → 440）"
+     "-50.5%（210 → 104）",
+     "18.6%（129 → 153）",
+     "-14.4%（111 → 95）",
+     "-23.5%（575 → 440）"
     ]
    ],
    "analystsH": [
@@ -4987,6 +4989,10 @@
    ],
    "events": [
     [
+     "2025-10 至 12 月",
+     "区间 180–210；2025-12 收于 210，市值约 4.37T（FY25 年报）"
+    ],
+    [
      "2026-01",
      "异动：单周 +62%（Katadata），52 周高点盘中 364；Sucor 当时预测最高 550"
     ],
@@ -5003,15 +5009,12 @@
      "反弹：130 → 216（8 月）→ 159（9-30 收盘）"
     ],
     [
-     "2026-11-26",
-     "收盘 109（0.0%）；52 周低点 102（11-04）；20 日均量 1.143 亿股"
-    ],
-    [
      "2026-12-23",
      "收盘 104（-3.7%）；52 周低点 102（11-04）；20 日均量 0.677 亿股"
     ]
    ],
-   "events_last": "2026-12-23"
+   "events_last": "2026-12-23",
+   "events_auto_label": "2026-12-23"
   }
  },
  "NXT": {
@@ -5203,11 +5206,11 @@
      "{{PE}}x"
     ],
     [
-     "Implied P/B (parent BVPS 304.1)",
+     "Implied P/B (parent BVPS 302.4, 9M26)",
      "{{PBP}}x"
     ],
     [
-     "Implied P/B (total equity BVPS 395.6)",
+     "Implied P/B (total equity BVPS 389.2, 9M26)",
      "{{PBT}}x"
     ],
     [
@@ -5350,11 +5353,11 @@
      "{{PE}}x"
     ],
     [
-     "P/B tersirat (BVPS induk 304,1)",
+     "P/B tersirat (BVPS induk 302,4, 9M26)",
      "{{PBP}}x"
     ],
     [
-     "P/B tersirat (BVPS ekuitas total 395,6)",
+     "P/B tersirat (BVPS ekuitas total 389,2, 9M26)",
      "{{PBT}}x"
     ],
     [
@@ -5497,11 +5500,11 @@
      "{{PE}}x"
     ],
     [
-     "隐含市净率（母公司 304.1）",
+     "隐含市净率（母公司 302.4，9M26）",
      "{{PBP}}x"
     ],
     [
-     "隐含市净率（总权益 395.6）",
+     "隐含市净率（总权益 389.2，9M26）",
      "{{PBT}}x"
     ],
     [
@@ -5835,7 +5838,7 @@
    "rows": [
     [
      "Harga tertunda",
-     "104,0 IDR (-3.7%); penutupan sebelumnya 108,0",
+     "104,0 IDR (-3,7%); penutupan sebelumnya 108,0",
      "IDX tutup 2026-12-23; Yahoo Finance"
     ],
     [
@@ -5876,17 +5879,17 @@
     [
      "Harga / buku",
      "0,34x",
-     "BVPS induk 302,4 (9M26, 6,295,1 miliar / 20,82 miliar); 0,27x pada BVPS ekuitas total 389,2"
+     "BVPS induk 302,4 (9M26, 6.295,1 miliar / 20,82 miliar); 0,27x pada BVPS ekuitas total 389,2"
     ],
     [
      "Harga / penjualan",
      "0,42x",
-     "104 x 20.82 miliar / pendapatan FY25 5.149.4"
+     "104 x 20,82 miliar / pendapatan FY25 5.149,4"
     ],
     [
      "EV / EV-EBITDA (FY25)",
      "~ 3,88 triliun / ~2,2x",
-     "EV = kapitalisasi 2.17 tn + utang bersih 1.71 tn (9M26); FY25 EBITDA 1.735.5"
+     "EV = kapitalisasi 2,17 triliun + utang bersih 1,71 triliun (9M26); FY25 EBITDA 1.735,5"
     ],
     [
      "Dividen",
@@ -6865,6 +6868,9 @@
    "dps25": 2.03,
    "payoutPerShare": 9.9,
    "payoutTotal": 10.0,
+   "divTotalBn": 42.3,
+   "lpckNP": 215.8,
+   "beta5y": 0.25,
    "rev25": 5149.4,
    "np25": 423.2,
    "netDebt9m": 1710.1,
