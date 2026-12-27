@@ -1,127 +1,226 @@
 #!/usr/bin/env python3
-"""Fetch latest KIJA.JK closing price from Yahoo Finance and update data.json."""
+"""Fetch latest KIJA.JK market data from Yahoo Finance and refresh data.json.
+
+Design rules (v1.23.6):
+  * data.json is the single source of truth. Strings that carry a price/date use a
+    {{TOKEN}} placeholder, resolved at render time from FY.kpi (see index.html _TOK()).
+    The script only writes numbers into FY.kpi, KP.val cards, KEYP rows, VAL window,
+    VTXT tables and the inline mirror - it never rewrites sentence text.
+  * Rows are located by label, never by index; GLOS is not touched at all.
+  * The monthly price window and the YTD base are recomputed from the 1y series every
+    run, so no manual rolling and no hard-coded base year.
+  * The inline fallback copy inside index.html is regenerated from data.json and the
+    result is verified (34 blocks, byte-identical JSON) before anything is written.
+"""
 import json
 import re
 import sys
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 DATA_FILE = "data.json"
+HTML_FILE = "index.html"
 TICKER = "KIJA.JK"
 DMAS_TICKER = "DMAS.JK"
 BEST_TICKER = "BEST.JK"
 LPCK_TICKER = "LPCK.JK"
-SHARES_BN = 20.59  # FY25 weighted avg shares (bn), for EPS only
-SHARES_ISSUED_BN = 20.82  # issued shares (bn), for market cap / P/S / per-share valuation
-YTD_BASE = 210.0  # 2025-12-30 close, YTD 2026 base (52-week base is the separate first_close from Yahoo)
-EPS = 20.55        # FY25 audited EPS (IDR)
-EPS_TTM = 9.96     # TTM EPS: FY25 20.55 − 9M25 13.50 + 9M26 2.91 (IDR)
-BVPS = 302.4       # 9M26 parent equity 6,295.1bn / 20.82bn issued shares (IDR)
-BVPS_TOTAL = 389.2 # 9M26 total equity 8,105.1bn / 20.82bn issued shares (IDR)
-DPS = 2.03         # FY25 dividend per share (IDR)
-REV_BN = 5149.4    # FY25 audited revenue (bn)
-NET_DEBT_BN = 1710.1  # 9M26 net debt (bn): debt 4,863.8 - cash 3,153.7
-EBITDA_BN = 1735.5    # FY25 audited EBITDA (bn)
-TP = 250           # Sucor SOTP target price (IDR)
+
+WIB = timezone(timedelta(hours=7))
+IDX_CLOSE_MIN = 16 * 60 + 30  # 16:30 WIB; before that the last bar is still intraday
+
+SHARES_BN = 20.59          # FY25 weighted average shares (bn) - EPS denominator only
+SHARES_ISSUED_BN = 20.82   # issued shares (bn) - market cap / P/S / per-share valuation
+EPS = 20.55                # FY25 audited EPS (IDR)
+EPS_TTM = 9.96             # TTM EPS: FY25 20.55 - 9M25 13.50 + 9M26 2.91 (IDR)
+BVPS = 302.4               # 9M26 parent equity 6,295.1bn / 20.82bn issued shares (IDR)
+BVPS_TOTAL = 389.2         # 9M26 total equity 8,105.1bn / 20.82bn issued shares (IDR)
+DPS = 2.03                 # FY25 dividend per share (IDR)
+PAYOUT_TOTAL = 10.0        # 42.3bn total dividend / 423.2bn parent net profit (%)
+REV_BN = 5149.4            # FY25 audited revenue (bn)
+NET_DEBT_BN = 1710.1       # 9M26 net debt (bn): debt 4,863.8 - cash 3,153.7
+EBITDA_BN = 1735.5         # FY25 audited EBITDA (bn)
+TP = 250                   # Sucor SOTP target price (IDR)
+
 # DMAS (PT Puradelta Lestari) audited FY2025 (AR2025, IDX)
-DMAS_SHARES_BN = 48.198   # issued & paid-up shares (bn)
-DMAS_REV_BN = 1309.1      # FY25 audited revenue (bn)
-DMAS_EPS = 16.60          # FY25 audited attributable EPS (800.3/48.198)
-DMAS_BVPS = 137.14        # FY25 audited parent BVPS (6,609.8/48.198)
-DMAS_DPS = 16.5           # FY25 dividend per share (paid Jul 2026)
-DMAS_BASE = 129           # end-2025 close (YTD base)
+DMAS_SHARES_BN = 48.198
+DMAS_REV_BN = 1309.1
+DMAS_EPS = 16.60
+DMAS_BVPS = 137.14
+DMAS_DPS = 16.5
 # BEST (PT Bekasi Fajar Industrial Estate Tbk) audited FY2025 (AR2025)
-BEST_SHARES_BN = 9.6473   # issued shares (bn)
-BEST_REV_BN = 427.1       # FY25 audited revenue (bn)
-BEST_EPS = 3.12           # FY25 audited attributable EPS (30.1/9.6473)
-BEST_BVPS = 461.8         # FY25 audited parent BVPS (4,455.5/9.6473)
-BEST_DPS = 0              # no cash dividend since FY2018
-BEST_BASE = 111           # end-2025 close (YTD base)
+BEST_SHARES_BN = 9.6473
+BEST_REV_BN = 427.1
+BEST_EPS = 3.12
+BEST_BVPS = 461.8
+BEST_DPS = 0
 # LPCK (PT Lippo Cikarang Tbk) audited FY2025 (AR2025)
-LPCK_SHARES_BN = 5.1347   # issued & paid-up shares after 2025 rights issue (bn)
-LPCK_REV_BN = 4519.2      # FY25 audited revenue (bn)
-LPCK_EPS = 48             # FY25 audited basic EPS (Rp, full)
-LPCK_BVPS = 1302.2        # FY25 audited parent BVPS (6,686.6/5.1347)
-LPCK_DPS = 0              # no FY2025 cash dividend
-LPCK_BASE = 575           # end-2025 close (YTD base)
+LPCK_SHARES_BN = 5.1347
+LPCK_REV_BN = 4519.2
+LPCK_NP_BN = 215.8          # FY25 attributable net profit (bn) - P/E basis, matches the page
+LPCK_BVPS = 1302.2
+LPCK_DPS = 0
 
-def fetch_price(ticker):
-    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?range=5d&interval=1d"
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=15) as resp:
-        data = json.loads(resp.read())
-    result = data["chart"]["result"][0]
-    closes = result["indicators"]["quote"][0]["close"]
-    timestamps = result["timestamp"]
-    # Drop None closes
-    valid = [(t, c) for t, c in zip(timestamps, closes) if c is not None]
-    if not valid:
-        raise ValueError("No valid closes found")
-    last_ts, last_close = valid[-1]
-    prev_close = valid[-2][1] if len(valid) >= 2 else last_close
-    return round(last_close), round(prev_close), last_ts
+MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
-def fetch_technicals(ticker):
-    """Fetch ~1y daily bars; return rsi14, dma50, dma200, avgvol20, last_turnover_bn, last_vol_m,
-    last_date, hi52, lo52, lo_date, first_close."""
-    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?range=1y&interval=1d"
+
+def fetch_bars(ticker, rng="1y"):
+    """Return list of (ts, close, high, low, volume) sorted by ts, plus the chart meta."""
+    url = (f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}"
+           f"?range={rng}&interval=1d")
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=15) as resp:
+    with urllib.request.urlopen(req, timeout=20) as resp:
         data = json.loads(resp.read())
     result = data["chart"]["result"][0]
     q = result["indicators"]["quote"][0]
-    closes, highs, lows, vols, ts = q["close"], q["high"], q["low"], q["volume"], result["timestamp"]
-    rows = [(t, c, h, l, v) for t, c, h, l, v in zip(ts, closes, highs, lows, vols) if c is not None and v is not None]
-    if len(rows) < 30:
-        raise ValueError("Not enough daily data for technicals")
+    rows = [(t, c, h, l, v) for t, c, h, l, v in
+            zip(result["timestamp"], q["close"], q["high"], q["low"], q["volume"])
+            if c is not None and v is not None]
+    rows.sort(key=lambda r: r[0])
+    return rows, result.get("meta", {})
+
+
+def completed(rows):
+    """Drop the still-forming bar when the IDX session is not closed yet."""
+    if not rows:
+        return rows
+    now = datetime.now(WIB)
+    last_day = datetime.fromtimestamp(rows[-1][0], tz=WIB).date()
+    if last_day == now.date() and (now.hour * 60 + now.minute) < IDX_CLOSE_MIN and len(rows) > 1:
+        print(f"note: dropping intraday bar {last_day} (session not closed, {now:%H:%M} WIB)")
+        return rows[:-1]
+    return rows
+
+
+def path(rows):
+    """Split bars into WIB calendar months -> [(label, close, vol_m, lo, hi)]."""
+    buckets = []
+    for ts, c, h, l, v in rows:
+        dt = datetime.fromtimestamp(ts, tz=WIB)
+        key = (dt.year, dt.month)
+        if not buckets or buckets[-1][0] != key:
+            buckets.append([key, [], [], []])
+        b = buckets[-1]
+        b[1].append(c)
+        b[2].append(v)
+        b[3].append((l, h))
+    out = []
+    for (y, m), cs, vs, lh in buckets:
+        out.append((f"{MONTHS_EN[m - 1]}-{str(y)[2:]}", cs[-1], sum(vs) / 1e6,
+                    min(x[0] for x in lh), max(x[1] for x in lh), y, m))
+    return out
+
+
+def technicals(rows):
     cs = [r[1] for r in rows]
     hs = [r[2] for r in rows]
     ls = [r[3] for r in rows]
     vs = [r[4] for r in rows]
     n = len(cs)
-    def avg(a, k):
-        return sum(a[-k:]) / k
-    dma50 = avg(cs, 50)
-    dma200 = avg(cs, min(200, n))
-    avgvol20 = avg(vs, 20) / 1e6
+    if n < 30:
+        raise ValueError("not enough daily bars for technicals")
+    dma50 = sum(cs[-50:]) / min(50, n)
+    dma200 = sum(cs[-200:]) / min(200, n)
+    avgvol20 = sum(vs[-20:]) / 20 / 1e6
     last = rows[-1]
-    last_turnover_bn = last[1] * last[4] / 1e9
+    turnover_bn = last[1] * last[4] / 1e9
     last_vol_m = last[4] / 1e6
-    last_date = datetime.fromtimestamp(last[0], tz=timezone.utc).strftime("%Y-%m-%d")
+    last_date = datetime.fromtimestamp(last[0], tz=WIB).strftime("%Y-%m-%d")
     hi52 = round(max(hs))
     lo_row = min(rows, key=lambda r: r[3])
     lo52 = round(lo_row[3])
-    lo_date = datetime.fromtimestamp(lo_row[0], tz=timezone.utc).strftime("%Y-%m-%d")
-    first_close = cs[0]
-    # Wilder RSI-14
+    lo_date = datetime.fromtimestamp(lo_row[0], tz=WIB).strftime("%Y-%m-%d")
+    first_date = datetime.fromtimestamp(rows[0][0], tz=WIB).strftime("%Y-%m-%d")
     gains, losses = [], []
     for i in range(1, n):
         ch = cs[i] - cs[i - 1]
-        gains.append(max(ch, 0)); losses.append(max(-ch, 0))
-    ag = sum(gains[:14]) / 14; al = sum(losses[:14]) / 14
+        gains.append(max(ch, 0))
+        losses.append(max(-ch, 0))
+    ag = sum(gains[:14]) / 14
+    al = sum(losses[:14]) / 14
     for i in range(14, len(gains)):
         ag = (ag * 13 + gains[i]) / 14
         al = (al * 13 + losses[i]) / 14
-    rsi = 100 - 100 / (1 + ag / al) if al > 0 else 100
-    return rsi, dma50, dma200, avgvol20, last_turnover_bn, last_vol_m, last_date, hi52, lo52, lo_date, first_close
+    rsi = 100 - 100 / (1 + ag / al) if al > 0 else 100.0
+    return dict(rsi=rsi, dma50=dma50, dma200=dma200, avgvol20=avgvol20,
+                turnover_bn=turnover_bn, last_vol_m=last_vol_m, last_date=last_date,
+                tech_date=last_date, hi52=hi52, lo52=lo52, lo_date=lo_date,
+                first_close=cs[0], first_date=first_date)
+
+
+def inline_dump(obj):
+    return json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+
+def _literal_span(text, start):
+    """Given the index just after `var NAME = `, return (begin, end_exclusive) of the literal."""
+    i = start
+    while i < len(text) and text[i] in " \t\r\n":
+        i += 1
+    if i >= len(text) or text[i] not in "{[":
+        raise AssertionError(f"literal at {start} does not start with {{ or [ : {text[start:start+20]!r}")
+    depth, instr, esc = 0, False, False
+    j = i
+    while j < len(text):
+        ch = text[j]
+        if instr:
+            if esc:
+                esc = False
+            elif ch == "\\":
+                esc = True
+            elif ch == '"':
+                instr = False
+        else:
+            if ch == '"':
+                instr = True
+            elif ch in "{[[":
+                depth += 1
+            elif ch in "}]]":
+                depth -= 1
+                if depth == 0:
+                    return i, j + 1
+        j += 1
+    raise AssertionError("unbalanced literal")
+
+
+def rebuild_inline(html, dj, blocks):
+    done = []
+    for name in blocks:
+        pat = re.compile(r"^var " + re.escape(name) + r" = ", re.M)
+        m = pat.search(html)
+        if not m:
+            raise AssertionError(f"inline block {name} not found")
+        b, e = _literal_span(html, m.end())
+        if html[e:e + 1] != ";":
+            raise AssertionError(f"{name} literal not followed by ';'")
+        html = html[:b] + inline_dump(dj[name]) + html[e:]
+        done.append(name)
+    return html, done
+
 
 def main():
-    price, prev_price, ts = fetch_price(TICKER)
-    dprice, _, dts = fetch_price(DMAS_TICKER)
-    bprice, _, bts = fetch_price(BEST_TICKER)
-    lprice, _, lts = fetch_price(LPCK_TICKER)
-    dt = datetime.fromtimestamp(ts, tz=timezone.utc)
-    date_str = dt.strftime("%Y-%m-%d")
-    ddt = datetime.fromtimestamp(dts, tz=timezone.utc)
-    ddate_str = ddt.strftime("%Y-%m-%d")
-    bdt = datetime.fromtimestamp(bts, tz=timezone.utc)
-    bdate_str = bdt.strftime("%Y-%m-%d")
-    ldt = datetime.fromtimestamp(lts, tz=timezone.utc)
-    ldate_str = ldt.strftime("%Y-%m-%d")
-    # time-sensitive technical rows (KIJA only)
-    rsi, dma50, dma200, avgvol20, turn_bn, last_vol_m, tech_date, hi52, lo52, lo_date, first_close = fetch_technicals(TICKER)
+    bars_all, meta = fetch_bars(TICKER, "1y")
+    bars = completed(bars_all)
+    if len(bars) < 200:
+        print(f"note: only {len(bars)} bars", file=sys.stderr)
+    price = round(bars[-1][1])
+    prev_price = round(bars[-2][1])
+    date_str = datetime.fromtimestamp(bars[-1][0], tz=WIB).strftime("%Y-%m-%d")
+    tech = technicals(bars)
 
-    # price-derived valuation constants (recomputed every run)
+    # Intraday sanity: never publish a close that Yahoo still marks as forming
+    print(f"last bar {datetime.fromtimestamp(bars[-1][0], tz=WIB):%Y-%m-%d} "
+          f"close {bars[-1][1]:.0f}; quote time {meta.get('regularMarketTime')}")
+
+    def quote(tk):
+        rows, _ = fetch_bars(tk, "5d")
+        rows = completed(rows)
+        return round(rows[-1][1]), \
+            datetime.fromtimestamp(rows[-1][0], tz=WIB).strftime("%Y-%m-%d")
+
+    dprice, ddate = quote(DMAS_TICKER)
+    bprice, bdate = quote(BEST_TICKER)
+    lprice, ldate = quote(LPCK_TICKER)
+
     mcap_b = price * SHARES_ISSUED_BN
     mcap_tn = mcap_b / 1000
     pe = price / EPS
@@ -133,278 +232,345 @@ def main():
     ev_b = mcap_b + NET_DEBT_BN
     ev_ebitda = ev_b / EBITDA_BN
     upside = round((TP / price - 1) * 100)
-    chg_pct = (price - prev_price) / prev_price * 100 if prev_price else 0.0
+    chg = price - prev_price
+    chg_pct = (chg / prev_price * 100) if prev_price else 0.0
+    chg52 = (price / tech["first_close"] - 1) * 100
 
     with open(DATA_FILE, "r", encoding="utf-8-sig") as f:
         dj = json.load(f)
 
-    # Update refPrice + price-derived peer-chart data in FY section
-    if "FY" in dj:
-        dj["FY"]["refPrice"] = price
-        dj["FY"]["kijaPBPS"] = [round(price / BVPS, 2), round(price * SHARES_ISSUED_BN / REV_BN, 2)]
-        dj["FY"]["dmasPBPS"] = [round(dprice / DMAS_BVPS, 2), round(dprice * DMAS_SHARES_BN / DMAS_REV_BN, 2)]
-        dj["FY"]["dmas"] = {
-            "price": dprice,
-            "date": ddate_str,
-            "base": DMAS_BASE,
-            "bvps": DMAS_BVPS,
-            "eps": DMAS_EPS,
-            "rev": DMAS_REV_BN,
-            "shares": DMAS_SHARES_BN,
-            "dps": DMAS_DPS
-        }
-        dj["FY"]["bestPBPS"] = [round(bprice / BEST_BVPS, 2), round(bprice * BEST_SHARES_BN / BEST_REV_BN, 2)]
-        dj["FY"]["lpckPBPS"] = [round(lprice / LPCK_BVPS, 2), round(lprice * LPCK_SHARES_BN / LPCK_REV_BN, 2)]
-        dj["FY"]["best"] = {
-            "price": bprice,
-            "date": bdate_str,
-            "base": BEST_BASE,
-            "bvps": BEST_BVPS,
-            "eps": BEST_EPS,
-            "rev": BEST_REV_BN,
-            "shares": BEST_SHARES_BN,
-            "dps": BEST_DPS
-        }
-        dj["FY"]["lpck"] = {
-            "price": lprice,
-            "date": ldate_str,
-            "base": LPCK_BASE,
-            "bvps": LPCK_BVPS,
-            "eps": LPCK_EPS,
-            "rev": LPCK_REV_BN,
-            "shares": LPCK_SHARES_BN,
-            "dps": LPCK_DPS
-        }
-    else:
-        dj["refPrice"] = price
-
-    # Update valuation KPIs in KP.val[LANG] (this is what the page renders)
-    if "KP" in dj and "val" in dj["KP"]:
-        kpv = dj["KP"]["val"]
-        chg = price - prev_price
-        chg_pct = (chg / prev_price * 100) if prev_price else 0
-        mcap = price * SHARES_ISSUED_BN / 1000
-        pb = price / BVPS
-        pe = price / EPS
-        dy = DPS / price * 100
-        labels = {
-            "en": {"price": "Price", "mc": "at", "pb": "parent BVPS", "pe": "on FY25 EPS", "dy": "DPS"},
-            "id": {"price": "Harga", "mc": "di", "pb": "BVPS induk", "pe": "EPS FY25", "dy": "DPS"},
-            "zh": {"price": "股价", "mc": "@", "pb": "母公司 BVPS", "pe": "FY25 EPS", "dy": "每股"},
-        }
-        for lang in ["en", "id", "zh"]:
-            if lang not in kpv or len(kpv[lang]) < 6:
-                continue
-            cards = kpv[lang]
-            L = labels[lang]
-            # [0] Market cap
-            cards[0]["v"] = round(mcap, 1)
-            cards[0]["d"] = f"{mcap:.2f}T {L['mc']} {price}"
-            # [1] Price
-            cards[1]["v"] = price
-            cards[1]["l"] = f"{L['price']} ({date_str})"
-            cards[1]["d"] = f"{chg:+.0f} ({chg_pct:+.1f}%)"
-            cards[1]["c"] = "up" if chg >= 0 else "dn"
-            # [3] P/B
-            cards[3]["v"] = f"{pb:.2f}x".replace(".", ",") if lang == "id" else f"{pb:.2f}x"
-            cards[3]["u"] = ""
-            cards[3]["d"] = f"{pb:.2f}x {L['pb']} {BVPS}"
-            # [4] P/E
-            cards[4]["v"] = round(pe, 1)
-            cards[4]["d"] = f"{pe:.1f}x {L['pe']} {EPS}"
-            # [5] Dividend yield
-            cards[5]["v"] = round(dy, 1)
-            cards[5]["d"] = f"{L['dy']} {DPS} / {price}"
-            # [2] 52-week range card (auto-computed from the 1y Yahoo series)
-            cards[2]["v"] = lo52
-            cards[2]["u"] = f"— {hi52} 盾" if lang == "zh" else f"— {hi52} IDR"
-            if lang == "zh":
-                cards[2]["d"] = f"盘中（Yahoo）；低点 {lo52}（{lo_date}）"
-            elif lang == "id":
-                cards[2]["d"] = f"intraday (Yahoo); terendah {lo52} pada {lo_date}"
-            else:
-                cards[2]["d"] = f"intraday (Yahoo); low {lo52} on {lo_date}"
-
-    # Keep KEYP rows in sync (all languages): range / 52w-change / YTD + price-derived rows
-    chg52 = (price / first_close - 1) * 100 if first_close else 0.0
-    ytd = (price - YTD_BASE) / YTD_BASE * 100
-    range_labels = {"en": "52-week range", "id": "Kisaran 52 minggu", "zh": "52 周区间"}
-    chg_labels = {"en": "52-week change / YTD 2026", "id": "Perubahan 52-minggu / YTD 2026", "zh": "52周涨跌 / 2026 年内"}
-    if "KEYP" in dj:
-        derived = {
-            "en": {
-                0:  ["Delayed price", f"{price}.0 IDR ({chg_pct:+.1f}%); prev close {prev_price}.0", f"IDX close {date_str}; Yahoo Finance"],
-                1:  ["Market capitalization", f"{mcap_tn:.2f} tn IDR @ {price}", "Recalculated at latest close; 20.82 bn issued shares"],
-                7:  ["P/E (FY25 audited)", f"{pe:.1f}x", f"{price} / {EPS:.2f} on FY25; TTM ≈{price/EPS_TTM:.1f}x on EPS {EPS_TTM:.2f}"],
-                8:  ["Price / book", f"{pb_p:.2f}x", f"Parent BVPS {BVPS} (9M26); {pb_t:.2f}x total equity {BVPS_TOTAL}"],
-                9:  ["Price / sales", f"{ps:.2f}x", f"{price} × {SHARES_ISSUED_BN} / FY25 revenue {REV_BN:,.1f}".replace(",", ",")],
-                10: ["EV / EV-EBITDA (FY25)", f"≈ {ev_b/1000:.2f} tn / ~{ev_ebitda:.1f}x", f"EV = mcap {mcap_tn:.2f}tn + net debt 1.71tn (9M26); FY25 EBITDA {EBITDA_BN:,.1f}".replace(",", ",")],
-                11: ["Dividend", f"{DPS} IDR; yield {dy_pct:.1f}%; payout {payout:.1f}%", "Yahoo; ex-div 17 Jun 2026; payout = 2.03 / 20.55"],
-                16: ["Avg daily volume", f"{avgvol20:.1f}M (20d)", "Yahoo, 20-day average"],
-            },
-            "id": {
-                0:  ["Harga tertunda", f"{price},0 IDR ({chg_pct:+.1f}%); penutupan sebelumnya {prev_price},0", f"IDX tutup {date_str}; Yahoo Finance"],
-                1:  ["Kapitalisasi pasar", f"{mcap_tn:.2f} tn Rp @ {price}", "Dihitung ulang pada penutupan terbaru; 20,82 miliar saham diterbitkan"],
-                7:  ["P/E (FY25 audit)", f"{pe:.1f}x".replace(".", ","), f"{price} / 20,55 (FY25); TTM ≈{(price/EPS_TTM):.1f}x pada EPS 9,96".replace(".", ",")],
-                8:  ["Harga / buku", f"{pb_p:.2f}x".replace(".", ","), f"BVPS induk {BVPS:.1f} (9M26); {pb_t:.2f}x ekuitas total {BVPS_TOTAL}".replace(".", ",")],
-                9:  ["Harga / penjualan", f"{ps:.2f}x".replace(".", ","), f"{price} × {SHARES_ISSUED_BN} / pendapatan FY25 5.149,4"],
-                10: ["EV / EV-EBITDA (FY25)", f"≈ {ev_b/1000:.2f} triliun / ~{ev_ebitda:.1f}x".replace(".", ","), f"EV = kapitalisasi {mcap_tn:.2f}tn + utang bersih 1,71tn (9M26); EBITDA FY25 1.735,5"],
-                11: ["Dividen", f"2,03 IDR; imbal hasil {dy_pct:.1f}%; payout {payout:.1f}%".replace(".", ","), "Yahoo; ex-div 17 Jun 2026; payout = 2,03 / 20,55"],
-                16: ["Volume harian rata-rata", f"{avgvol20:.1f} juta (20h)".replace(".", ","), "Yahoo, rata-rata 20 hari"],
-            },
-            "zh": {
-                0:  ["延迟价", f"{price}.0 盾（{chg_pct:+.1f}%）；昨收 {prev_price}.0", f"IDX {date_str} 收盘；Yahoo Finance"],
-                1:  ["市值", f"{mcap_tn:.2f} 万亿盾 @{price}", "按最新收盘重算；已发行股本 20.82B"],
-                7:  ["市盈率（FY25 审计）", f"{pe:.1f}x", f"{price} / 20.55（FY25）；TTM 市盈率约 {price/EPS_TTM:.1f}x（EPS 9.96）"],
-                8:  ["市净率", f"{pb_p:.2f}x", f"母公司 BVPS {BVPS}（9M26）；总权益 {BVPS_TOTAL} 对应 {pb_t:.2f}x"],
-                9:  ["市销率", f"{ps:.2f}x", f"{price} × {SHARES_ISSUED_BN} / FY25 营收 5,149.4"],
-                10: ["EV / EV-EBITDA（FY25）", f"≈ {ev_b/1000:.2f} 万亿 / ~{ev_ebitda:.1f}x", f"EV = 市值 {mcap_tn:.2f} 万亿 + 净负债 1.71 万亿（9M26）；FY25 EBITDA 1,735.5"],
-                11: ["股息", f"每股 {DPS} 盾；股息率 {dy_pct:.1f}%；派息率 {payout:.1f}%", "Yahoo；除息日 2026-06-17；派息率 = 2.03 / 20.55"],
-                16: ["日均成交量", f"{avgvol20/100:.3f} 亿股（20 日）", "Yahoo，20 日平均"],
-            },
-        }
-        for lang in ["en", "id", "zh"]:
-            kp = dj["KEYP"].get(lang)
-            if not kp or "rows" not in kp:
-                continue
-            dec = "," if lang == "id" else "."
-            unit = "盾" if lang == "zh" else "IDR"
-            for row in kp["rows"]:
-                if row[0] == range_labels[lang]:
-                    row[1] = f"{lo52}–{hi52} {unit}"
-                elif row[0] == chg_labels[lang]:
-                    row[1] = f"{chg52:+.1f}% / {ytd:+.1f}%".replace(".", dec)
-                    row[2] = f"Yahoo；YTD = 210 → {price}" if lang == "zh" else f"Yahoo; YTD = 210 → {price}"
-            for idx, row in derived[lang].items():
-                if idx < len(kp["rows"]):
-                    kp["rows"][idx] = row
-
-    # Update last monthly close in VAL (monthly window itself is rolled manually)
+    # ---------------- monthly window + YTD base, both derived from the 1y series
+    months = path(bars_all)
+    ytd_base = next((m[1] for m in reversed(months)
+                     if m[5] == datetime.now(WIB).year - 1), tech["first_close"])
+    ytd = (price - ytd_base) / ytd_base * 100
+    window = months[-12:]
     if "VAL" in dj:
-        if "close" in dj["VAL"] and len(dj["VAL"]["close"]) > 0:
-            dj["VAL"]["close"][-1] = price
+        dj["VAL"]["months"] = [m[0] for m in window]
+        dj["VAL"]["close"] = [round(m[1]) for m in window]
+        dj["VAL"]["vol"] = [round(m[2], 1) for m in window]
+        dj["VAL"]["range"] = [[round(m[3]), round(m[4])] for m in window]
+        assert dj["VAL"]["close"][-1] == price, "monthly window must end on the live close"
+    print(f"window {window[0][0]} .. {window[-1][0]} ({len(window)} buckets); "
+          f"YTD base {ytd_base:.0f} ({tech['first_date']} first bar {tech['first_close']:.0f})")
 
-    # Keep the rendered stats/peers tables (VTXT, all languages) in sync
-    if "VTXT" in dj:
-        stats_labels = {"en": "Price / date", "id": "Harga / tanggal", "zh": "股价 / 日期"}
-        tech_row_keys = {  # match by row label prefix; update the time-sensitive rows
-            "en": {"rsi": "Beta (5Y) / RSI", "dma": "50-DMA / 200-DMA", "vol": "Avg daily volume (20d)", "turn": "Daily turnover"},
-            "id": {"rsi": "Beta (5Y) / RSI", "dma": "50-DMA / 200-DMA", "vol": "Volume harian rata-rata (20d)", "turn": "Nilai transaksi"},
-            "zh": {"rsi": "Beta（5Y）/ RSI", "dma": "50 日均线 / 200 日均线", "vol": "20 日均成交量", "turn": "单日成交额"},
-        }
-        for lang in ["en", "id", "zh"]:
-            v = dj["VTXT"].get(lang)
-            if not v:
+    # ---------------- FY block: quote objects + kpi dictionary (drives {{TOKEN}})
+    fy = dj.setdefault("FY", {})
+    fy["refPrice"] = price
+    fy["kijaPBPS"] = [round(pb_p, 2), round(ps, 2)]
+    fy["dmasPBPS"] = [round(dprice / DMAS_BVPS, 2), round(dprice * DMAS_SHARES_BN / DMAS_REV_BN, 2)]
+    fy["bestPBPS"] = [round(bprice / BEST_BVPS, 2), round(bprice * BEST_SHARES_BN / BEST_REV_BN, 2)]
+    fy["lpckPBPS"] = [round(lprice / LPCK_BVPS, 2), round(lprice * LPCK_SHARES_BN / LPCK_REV_BN, 2)]
+    fy["dmas"] = {"price": dprice, "date": ddate, "base": None, "bvps": DMAS_BVPS,
+                  "eps": DMAS_EPS, "rev": DMAS_REV_BN, "shares": DMAS_SHARES_BN, "dps": DMAS_DPS}
+    fy["best"] = {"price": bprice, "date": bdate, "base": None, "bvps": BEST_BVPS,
+                  "eps": BEST_EPS, "rev": BEST_REV_BN, "shares": BEST_SHARES_BN, "dps": BEST_DPS}
+    fy["lpck"] = {"price": lprice, "date": ldate, "base": None, "bvps": LPCK_BVPS,
+                  "eps": round(LPCK_NP_BN / LPCK_SHARES_BN, 2), "rev": LPCK_REV_BN,
+                  "shares": LPCK_SHARES_BN, "dps": LPCK_DPS}
+    # peer YTD bases come from the same 1y series (last December close of the prior year)
+    for key, tk in (("dmas", DMAS_TICKER), ("best", BEST_TICKER), ("lpck", LPCK_TICKER)):
+        rows, _ = fetch_bars(tk, "1y")
+        mm = path(rows)
+        fy[key]["base"] = next((m[1] for m in reversed(mm)
+                                if m[5] == datetime.now(WIB).year - 1), mm[0][1])
+        fy[key]["base"] = round(fy[key]["base"])
+    fy["kpi"] = {
+        "price": price, "prevClose": prev_price, "date": date_str, "chgPct": round(chg_pct, 1),
+        "mcapBn": round(mcap_b, 1), "mcapTn": round(mcap_tn, 2),
+        "sharesIssuedBn": SHARES_ISSUED_BN, "sharesWeightedBn": SHARES_BN,
+        "eps25": EPS, "epsTtm": EPS_TTM, "bvps9m": BVPS, "bvpsTotal": BVPS_TOTAL,
+        "dps25": DPS, "payoutPerShare": round(payout, 1), "payoutTotal": PAYOUT_TOTAL,
+        "rev25": REV_BN, "np25": 423.2, "netDebt9m": NET_DEBT_BN, "ebitda25": EBITDA_BN,
+        "pe": round(pe, 1), "pbParent": round(pb_p, 2), "pbTotal": round(pb_t, 2),
+        "ps": round(ps, 2), "dy": round(dy_pct, 1), "evBn": round(ev_b, 1),
+        "evEbitda": round(ev_ebitda, 1), "ytdBase": round(ytd_base), "ytdPct": round(ytd, 1),
+        "firstClose": round(tech["first_close"], 1), "firstDate": tech["first_date"],
+        "chg52Pct": round(chg52, 1), "hi52": tech["hi52"], "lo52": tech["lo52"],
+        "lo52Date": tech["lo_date"], "avgVol20": round(tech["avgvol20"], 1),
+        "windowStart": window[0][0], "windowEnd": window[-1][0],
+        "rsi14": round(tech["rsi"], 1), "dma50": round(tech["dma50"], 1),
+        "dma200": round(tech["dma200"], 1), "targetPrice": TP, "upsidePct": upside,
+    }
+    print("FY.kpi:", {k: fy["kpi"][k] for k in ("price", "pe", "pbParent", "ps", "dy",
+                                                "evEbitda", "chg52Pct", "ytdPct", "avgVol20")})
+
+    # ---------------- VALI comp table: vs-price and safety-margin columns follow the live close
+    def _dec(x, lang):
+        v = f"{x:.1f}"
+        return v.replace(".", ",") if lang == "id" else v
+
+    for lang in ("en", "id", "zh"):
+        rows = (dj.get("VALI", {}).get(lang) or {}).get("comp") or []
+        for row in rows:
+            raw = str(row[1]).strip()
+            try:
+                fv = float(raw.replace(".", "").replace(",", ".")) if lang == "id" else float(raw)
+            except ValueError:
                 continue
-            if "stats" in v:
-                for row in v["stats"]:
-                    if row[0] == stats_labels[lang]:
-                        dec = "," if lang == "id" else "."
-                        unit = "盾" if lang == "zh" else "IDR"
-                        row[1] = f"{price}{dec}0 {unit} · {date_str} (Yahoo Finance)"
-                        break
-                # technical rows
-                keys = tech_row_keys.get(lang, {})
-                dec = "," if lang == "id" else "."
-                for row in v["stats"]:
-                    if keys.get("rsi") and row[0] == keys["rsi"]:
-                        row[1] = f"0.25 / {rsi:.1f}".replace(".", dec)
-                    elif keys.get("dma") and row[0] == keys["dma"]:
-                        row[1] = f"{dma50:.1f} / {dma200:.1f}".replace(".", dec)
-                    elif keys.get("vol") and row[0] == keys["vol"]:
-                        if lang == "zh":
-                            row[1] = f"{avgvol20/100:.3f} 亿股"
-                        elif lang == "id":
-                            row[1] = f"{avgvol20:.1f}".replace(".", ",") + " juta saham"
-                        else:
-                            row[1] = f"{avgvol20:.1f}M shares"
-                    elif keys.get("turn") and row[0].startswith(keys["turn"]):
-                        td = tech_date[5:].replace("-", "/") if lang in ("en", "id") else tech_date[5:].replace("-", "-")
-                        if lang == "zh":
-                            row[0] = "单日成交额（" + tech_date[5:] + "）"
-                            row[1] = f"约 {turn_bn:.1f}B 盾 · {last_vol_m/100:.2f} 亿股（{tech_date}，Yahoo）"
-                        elif lang == "id":
-                            row[0] = "Nilai transaksi (" + td + ")"
-                            row[1] = f"≈ {turn_bn:.1f}".replace(".", ",") + f"B IDR · {last_vol_m:.1f}".replace(".", ",") + f" juta saham ({tech_date}, Yahoo)"
-                        else:
-                            row[0] = "Daily turnover (" + td + ")"
-                            row[1] = f"≈ {turn_bn:.1f}B IDR · {last_vol_m:.1f}M shares ({tech_date}, Yahoo)"
-            if "peers" in v and len(v["peers"]) >= 6:
-                def _f(x, d, dec):
-                    s = f"{x:.{d}f}".replace(".", dec)
-                    return s
-                peers = v["peers"]
-                dec = "," if lang == "id" else "."
-                # KIJA column (col 1)
-                # P/B (parent BVPS, consistent with chart)
-                peers[0][1] = _f(price / BVPS, 2, dec)
-                # P/E (FY25 EPS)
-                peers[1][1] = _f(price / EPS, 1, dec)
-                # P/S (FY25 revenue)
-                peers[2][1] = _f(price * SHARES_ISSUED_BN / REV_BN, 2, dec)
-                # Dividend yield
-                dy = _f(DPS / price * 100, 1, dec)
-                peers[3][1] = ("约 " if lang == "zh" else "~") + dy + "%"
-                # YTD 2026 (base 210.0, 2025-12-30 close)
-                ytd = round((price - YTD_BASE) / YTD_BASE * 100)
-                peers[5][1] = f"{ytd}% ({YTD_BASE} → {price})" if lang != "zh" else f"{ytd}%（{YTD_BASE} → {price}）"
-                # DMAS column (col 2), live price-derived
-                # P/B (parent BVPS)
-                peers[0][2] = _f(dprice / DMAS_BVPS, 2, dec)
-                # P/E (FY25 audited EPS)
-                peers[1][2] = _f(dprice / DMAS_EPS, 1, dec)
-                # P/S (FY25 audited revenue)
-                peers[2][2] = _f(dprice * DMAS_SHARES_BN / DMAS_REV_BN, 2, dec)
-                # Dividend yield (FY25 DPS 16.5)
-                ddy = _f(DMAS_DPS / dprice * 100, 1, dec)
-                peers[3][2] = ("约 " if lang == "zh" else "~") + ddy + "%"
-                # YTD 2026 (base = end-2025 close)
-                dytd = round((dprice - DMAS_BASE) / DMAS_BASE * 100)
-                dytd_s = f"{dytd}% ({DMAS_BASE} → {dprice})" if lang != "zh" else f"{dytd}%（{DMAS_BASE} → {dprice}）"
-                peers[5][2] = dytd_s
-                # BEST column (col 3), live price-derived
-                peers[0][3] = _f(bprice / BEST_BVPS, 2, dec)
-                peers[1][3] = _f(bprice / BEST_EPS, 1, dec)
-                peers[2][3] = _f(bprice * BEST_SHARES_BN / BEST_REV_BN, 2, dec)
-                peers[3][3] = "0%"
-                bytd = round((bprice - BEST_BASE) / BEST_BASE * 100)
-                bytd_s = f"{bytd}% ({BEST_BASE} → {bprice})" if lang != "zh" else f"{bytd}%（{BEST_BASE} → {bprice}）"
-                peers[5][3] = bytd_s
-                # LPCK column (col 4), live price-derived
-                peers[0][4] = _f(lprice / LPCK_BVPS, 2, dec)
-                peers[1][4] = _f(lprice / LPCK_EPS, 1, dec)
-                peers[2][4] = _f(lprice * LPCK_SHARES_BN / LPCK_REV_BN, 2, dec)
-                peers[3][4] = "0%"
-                lytd = round((lprice - LPCK_BASE) / LPCK_BASE * 100)
-                lytd_s = f"{lytd}% ({LPCK_BASE} → {lprice})" if lang != "zh" else f"{lytd}%（{LPCK_BASE} → {lprice}）"
-                peers[5][4] = lytd_s
-            # Sucor target-price upside note vs live price
-            if "analysts" in v and len(v["analysts"]) > 0 and len(v["analysts"][0]) >= 5:
+            vs = (fv / price - 1) * 100
+            sm = (fv - price) / fv * 100
+            row[2] = ("+" if vs >= 0 else "") + _dec(vs, lang) + "%"
+            row[3] = ("+" if sm >= 0 else "") + _dec(sm, lang) + "%"
+    print("VALI comp vs-price refreshed for en/id/zh")
+
+    # ---------------- KP.val cards (rendered cards; text lives here on purpose)
+    kpv = dj.get("KP", {}).get("val", {})
+    labels = {
+        "en": {"price": "Price", "mc": "tn at", "unit": "IDR"},
+        "id": {"price": "Harga", "mc": "tn di", "unit": "IDR"},
+        "zh": {"price": "股价", "mc": "万亿 @", "unit": "盾"},
+    }
+    for lang in ("en", "id", "zh"):
+        cards = kpv.get(lang) or []
+        if len(cards) < 6:
+            continue
+        L = labels[lang]
+        cards[0]["v"] = round(mcap_tn, 2)
+        cards[0]["d"] = ("20.82B 股 × {p}".format(p=price) if lang == "zh"
+                         else "20.82 bn shares x {p}".format(p=price).replace(".", ",")
+                         if lang == "id" else "20.82 bn shares x {p}".format(p=price))
+        cards[1]["v"] = price
+        cards[1]["l"] = f"{L['price']} ({date_str})"
+        cards[1]["d"] = f"{chg:+.0f} ({chg_pct:+.1f}%)"
+        cards[1]["c"] = "up" if chg >= 0 else "dn"
+        cards[2]["v"] = tech["lo52"]
+        cards[2]["u"] = f"— {tech['hi52']} {'盾' if lang == 'zh' else 'IDR'}"
+        low_txt = {"en": f"intraday (Yahoo); low {tech['lo52']} on {tech['lo_date']}",
+                   "id": f"intraday (Yahoo); terendah {tech['lo52']} pada {tech['lo_date']}",
+                   "zh": f"盘中（Yahoo）；低点 {tech['lo52']}（{tech['lo_date']}）"}[lang]
+        cards[2]["d"] = low_txt
+        cards[3]["v"] = f"{pb_p:.2f}x".replace(".", ",") if lang == "id" else f"{pb_p:.2f}x"
+        cards[3]["u"] = ""
+        _pbT_txt = f"{pb_t:.2f}x".replace(".", ",") if lang == "id" else f"{pb_t:.2f}x"
+        cards[3]["d"] = (f"母公司 BVPS {BVPS}（9M26）；总权益 BVPS {BVPS_TOTAL} → {_pbT_txt}" if lang == "zh"
+                         else f"BVPS induk {BVPS} (9M26); ekuitas total {BVPS_TOTAL} → {_pbT_txt}" if lang == "id"
+                         else f"parent BVPS {BVPS} (9M26); total equity {BVPS_TOTAL} → {_pbT_txt}")
+        cards[4]["v"] = round(pe, 1)
+        _ttm = price / EPS_TTM
+        cards[4]["d"] = (f"TTM 约 {_ttm:.1f}x（EPS {EPS_TTM:.2f}）" if lang == "zh"
+                         else f"TTM ~{_ttm:.1f}x on EPS {EPS_TTM:.2f}".replace(".", ",")
+                         if lang == "id" else f"TTM ~{_ttm:.1f}x on EPS {EPS_TTM:.2f}")
+        cards[5]["v"] = round(dy_pct, 1)
+        cards[5]["d"] = (f"每股 {DPS} / {price}" if lang == "zh"
+                         else f"DPS {DPS} / {price}")
+
+    # ---------------- KEYP rows, matched by label, with the full basis notes
+    range_labels = {"en": "52-week range", "id": "Kisaran 52 minggu", "zh": "52 周区间"}
+    chg_labels = {"en": "52-week change / YTD 2026", "id": "Perubahan 52-minggu / YTD 2026",
+                  "zh": "52周涨跌 / 2026 年内"}
+    derived = {
+        "en": {
+            "Delayed price": ["Delayed price", f"{price}.0 IDR ({chg_pct:+.1f}%); prev close {prev_price}.0",
+                              f"IDX close {date_str}; Yahoo Finance"],
+            "Market capitalization": ["Market capitalization", f"{mcap_tn:.2f} tn IDR @ {price}",
+                                      f"{price} x 20.82 bn issued shares; the 20.59 bn figure is the FY25 "
+                                      f"weighted average, used for EPS only"],
+            "P/E (FY25 audited)": ["P/E (FY25 audited)", f"{pe:.1f}x",
+                                   f"{price} / {EPS:.2f} on FY25 parent EPS; TTM ~{price / EPS_TTM:.1f}x on EPS {EPS_TTM:.2f}"],
+            "Price / book": ["Price / book", f"{pb_p:.2f}x",
+                             f"parent BVPS {BVPS} (9M26, 6,295.1bn / 20.82bn); {pb_t:.2f}x on total equity BVPS {BVPS_TOTAL}"],
+            "Price / sales": ["Price / sales", f"{ps:.2f}x",
+                              f"{price} x 20.82 bn / FY25 revenue {REV_BN:,.1f}"],
+            "EV / EV-EBITDA (FY25)": ["EV / EV-EBITDA (FY25)", f"~ {ev_b / 1000:.2f} tn / ~{ev_ebitda:.1f}x",
+                                      f"EV = mcap {mcap_tn:.2f} tn + net debt {NET_DEBT_BN / 1000:.2f} tn (9M26); "
+                                      f"FY25 EBITDA {EBITDA_BN:,.1f}"],
+            "Dividend": ["Dividend", f"{DPS} IDR; yield {dy_pct:.1f}%; payout {payout:.1f}% / {PAYOUT_TOTAL:.1f}%",
+                         f"payout {DPS}/{EPS} = {payout:.1f}% per share; 42.3bn total dividend / 423.2bn "
+                         f"parent net profit = {PAYOUT_TOTAL:.1f}%; ex-div 17 Jun 2026"],
+            "Avg daily volume": ["Avg daily volume", f"{tech['avgvol20']:.1f}M (20d)", "Yahoo, 20-day average"],
+        },
+        "id": {
+            "Harga tertunda": ["Harga tertunda", f"{price},0 IDR ({chg_pct:+.1f}%); penutupan sebelumnya {prev_price},0",
+                               f"IDX tutup {date_str}; Yahoo Finance"],
+            "Kapitalisasi pasar": ["Kapitalisasi pasar", f"{mcap_tn:.2f} tn Rp @ {price}".replace(".", ","),
+                                   f"{price} x 20,82 miliar saham diterbitkan; angka 20,59 miliar adalah "
+                                   f"rata-rata tertimbang FY25, hanya untuk EPS"],
+            "P/E (FY25 audit)": ["P/E (FY25 audit)", f"{pe:.1f}x".replace(".", ","),
+                                 f"{price} / {EPS:.2f} EPS induk FY25; TTM ~{price / EPS_TTM:.1f}x pada EPS {EPS_TTM:.2f}".replace(".", ",")],
+            "Harga / buku": ["Harga / buku", f"{pb_p:.2f}x".replace(".", ","),
+                             f"BVPS induk {BVPS} (9M26, 6.295,1 miliar / 20,82 miliar); {pb_t:.2f}x pada BVPS ekuitas total {BVPS_TOTAL}".replace(".", ",")],
+            "Harga / penjualan": ["Harga / penjualan", f"{ps:.2f}x".replace(".", ","),
+                                  f"{price} x 20,82 miliar / pendapatan FY25 {REV_BN:,.1f}".replace(",", ".").replace("..", ".")],
+            "EV / EV-EBITDA (FY25)": ["EV / EV-EBITDA (FY25)", f"~ {ev_b / 1000:.2f} triliun / ~{ev_ebitda:.1f}x".replace(".", ","),
+                                      f"EV = kapitalisasi {mcap_tn:.2f} tn + utang bersih {NET_DEBT_BN / 1000:.2f} tn (9M26); FY25 EBITDA {EBITDA_BN:,.1f}".replace(",", ".")],
+            "Dividen": ["Dividen", f"{DPS} IDR; imbal hasil {dy_pct:.1f}%; payout {payout:.1f}% / {PAYOUT_TOTAL:.1f}%".replace(".", ","),
+                        f"payout {DPS}/{EPS} = {payout:.1f}% per saham; dividen total 42,3 miliar / laba induk 423,2 miliar = {PAYOUT_TOTAL:.1f}%; ex-div 17 Jun 2026".replace(".", ",")],
+            "Volume harian rata-rata": ["Volume harian rata-rata", f"{tech['avgvol20']:.1f} juta (20h)".replace(".", ","),
+                                        "Yahoo, rata-rata 20 hari"],
+        },
+        "zh": {
+            "延迟价": ["延迟价", f"{price}.0 盾（{chg_pct:+.1f}%）；昨收 {prev_price}.0", f"IDX {date_str} 收盘；Yahoo Finance"],
+            "市值": ["市值", f"{mcap_tn:.2f} 万亿盾 @{price}",
+                     f"{price} × 已发行 20.82B 股；20.59B 是 FY25 加权平均股本，仅用于 EPS"],
+            "市盈率（FY25 审计）": ["市盈率（FY25 审计）", f"{pe:.1f}x",
+                                   f"{price} / {EPS:.2f}（FY25 母公司 EPS）；TTM 约 {price / EPS_TTM:.1f}x（EPS {EPS_TTM:.2f}）"],
+            "市净率": ["市净率", f"{pb_p:.2f}x",
+                       f"母公司 BVPS {BVPS}（9M26，6,295.1B / 20.82B 股）；总权益 BVPS {BVPS_TOTAL} 对应 {pb_t:.2f}x"],
+            "市销率": ["市销率", f"{ps:.2f}x", f"{price} × 20.82B / FY25 营收 {REV_BN:,.1f}"],
+            "EV / EV-EBITDA（FY25）": ["EV / EV-EBITDA（FY25）", f"≈ {ev_b / 1000:.2f} 万亿 / ~{ev_ebitda:.1f}x",
+                                       f"EV = 市值 {mcap_tn:.2f} 万亿 + 净负债 {NET_DEBT_BN / 1000:.2f} 万亿（9M26）；FY25 EBITDA {EBITDA_BN:,.1f}"],
+            "股息": ["股息", f"每股 {DPS} 盾；股息率 {dy_pct:.1f}%；派息率 {payout:.1f}% / {PAYOUT_TOTAL:.1f}%",
+                     f"派息率 2.03/20.55 = {payout:.1f}%（每股）；股利合计 42.3B / 归母净利 423.2B = {PAYOUT_TOTAL:.1f}%；除息日 2026-06-17"],
+            "日均成交量": ["日均成交量", f"{tech['avgvol20'] / 100:.3f} 亿股（20 日）", "Yahoo，20 日平均"],
+        },
+    }
+    for lang in ("en", "id", "zh"):
+        kp = dj.get("KEYP", {}).get(lang)
+        if not kp:
+            continue
+        dec = "," if lang == "id" else "."
+        unit = "盾" if lang == "zh" else "IDR"
+        by_label = derived[lang]
+        touched = 0
+        for row in kp["rows"]:
+            if row[0] == range_labels[lang]:
+                row[1] = f"{tech['lo52']}-{tech['hi52']} {unit}"
+                touched += 1
+            elif row[0] == chg_labels[lang]:
+                row[1] = f"{chg52:+.1f}% / {ytd:+.1f}%".replace(".", dec)
+                sep = "；" if lang == "zh" else "; "
+                row[2] = (f"Yahoo{sep}52w base {tech['first_close']:.1f} ({tech['first_date']})"
+                          f"{sep}YTD base {ytd_base:.0f}".replace(".", dec))
+                touched += 1
+            elif row[0] in by_label:
+                kp["rows"][kp["rows"].index(row)] = by_label[row[0]]
+                touched += 1
+        assert touched == len(by_label) + 2, f"{lang}: KEYP rows matched {touched}, expected {len(by_label) + 2}"
+        assert kp.get("sub"), f"{lang}: KEYP.sub missing"
+
+    # ---------------- VTXT: technical rows, peer columns, event log
+    def num(x, d, dec):
+        return f"{x:.{d}f}".replace(".", dec)
+
+    stats_key = {"en": "Price / date", "id": "Harga / tanggal", "zh": "股价 / 日期"}
+    tech_keys = {
+        "en": {"rsi": "Beta (5Y) / RSI", "dma": "50-DMA / 200-DMA", "vol": "Avg daily volume (20d)",
+               "turn": "Daily turnover"},
+        "id": {"rsi": "Beta (5Y) / RSI", "dma": "50-DMA / 200-DMA", "vol": "Volume harian rata-rata (20d)",
+               "turn": "Nilai transaksi"},
+        "zh": {"rsi": "Beta（5Y）/ RSI", "dma": "50 日均线 / 200 日均线", "vol": "20 日均成交量",
+               "turn": "单日成交额"},
+    }
+    for lang in ("en", "id", "zh"):
+        v = dj.get("VTXT", {}).get(lang)
+        if not v:
+            continue
+        dec = "," if lang == "id" else "."
+        unit = "盾" if lang == "zh" else "IDR"
+        for row in v.get("stats", []):
+            if row[0] == stats_key[lang]:
+                row[1] = f"{price}{dec}0 {unit} · {date_str} (Yahoo Finance)"
+            elif row[0] == tech_keys[lang]["rsi"]:
+                row[1] = num(tech["rsi"], 1, dec)
+            elif row[0] == tech_keys[lang]["dma"]:
+                row[1] = f"{num(tech['dma50'], 1, dec)} / {num(tech['dma200'], 1, dec)}"
+            elif row[0] == tech_keys[lang]["vol"]:
+                row[1] = (f"{tech['avgvol20'] / 100:.3f} 亿股" if lang == "zh"
+                          else num(tech["avgvol20"], 1, dec) + (" juta saham" if lang == "id" else "M shares"))
+            elif row[0].startswith(tech_keys[lang]["turn"]):
+                td = tech_short = tech["tech_date"][5:]
                 if lang == "zh":
-                    v["analysts"][0][4] = f"SOTP；较 {price} 有 +{upside}% 空间"
+                    row[0] = f"单日成交额（{td}）"
+                    row[1] = f"约 {tech['turnover_bn']:.1f}B 盾 · {tech['last_vol_m'] / 100:.2f} 亿股（{tech['tech_date']}，Yahoo）"
+                elif lang == "id":
+                    row[0] = f"Nilai transaksi ({td.replace('-', '/')})"
+                    row[1] = (f"≈ {num(tech['turnover_bn'], 1, dec)}B IDR · "
+                              f"{num(tech['last_vol_m'], 1, dec)} juta saham ({tech['tech_date']}, Yahoo)")
                 else:
-                    v["analysts"][0][4] = f"SOTP; +{upside}% vs {price}"
+                    row[0] = f"Daily turnover ({td.replace('-', '/')})"
+                    row[1] = (f"≈ {tech['turnover_bn']:.1f}B IDR · {tech['last_vol_m']:.1f}M shares "
+                              f"({tech['tech_date']}, Yahoo)")
+        peers = v.get("peers") or []
+        if len(peers) >= 6:
+            peers[0][1] = num(pb_p, 2, dec)
+            peers[1][1] = num(pe, 1, dec)
+            peers[2][1] = num(ps, 2, dec)
+            peers[3][1] = ("约 " if lang == "zh" else "~") + num(dy_pct, 1, dec) + "%"
+            kitd = round((price - ytd_base) / ytd_base * 100)
+            peers[5][1] = (f"{kitd}%（{ytd_base:.0f} → {price}）" if lang == "zh"
+                           else f"{kitd}% ({ytd_base:.0f} → {price})")
+            for col, (px, bvps, eps, rev, sh, dps, base) in enumerate((
+                    (dprice, DMAS_BVPS, DMAS_EPS, DMAS_REV_BN, DMAS_SHARES_BN, DMAS_DPS, fy["dmas"]["base"]),
+                    (bprice, BEST_BVPS, BEST_EPS, BEST_REV_BN, BEST_SHARES_BN, BEST_DPS, fy["best"]["base"]),
+                    (lprice, LPCK_BVPS, LPCK_NP_BN / LPCK_SHARES_BN, LPCK_REV_BN, LPCK_SHARES_BN, LPCK_DPS, fy["lpck"]["base"])), 2):
+                peers[0][col] = num(px / bvps, 2, dec)
+                peers[1][col] = num(px / eps, 1, dec)
+                peers[2][col] = num(px * sh / rev, 2, dec)
+                peers[3][col] = "0%" if dps == 0 else ("约 " if lang == "zh" else "~") + num(dps / px * 100, 1, dec) + "%"
+                ptd = round((px - base) / base * 100)
+                peers[5][col] = (f"{ptd}%（{base} → {px}）" if lang == "zh" else f"{ptd}% ({base} → {px})")
+        if v.get("analysts"):
+            if lang == "zh":
+                v["analysts"][0][4] = f"SOTP；较 {price} 有 +{upside}% 空间"
+            else:
+                v["analysts"][0][4] = f"SOTP; +{upside}% vs {price}"
+        # event log: append one row per new trading day, keep the last six
+        ev = v.get("events")
+        if ev and v.get("events_last") == date_str:
+            # same session as last run: refresh the wording in place (no duplicate row)
+            MON_ID_F2 = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"]
+            d0b = datetime.strptime(date_str, "%Y-%m-%d")
+            _lb = (date_str if lang == "zh" else
+                   f"{d0b.day} {MON_ID_F2[d0b.month - 1] if lang == 'id' else MONTHS_EN[d0b.month - 1]} {d0b.year}")
+            _lb2 = datetime.strptime(tech["lo_date"], "%Y-%m-%d")
+            _ls = (f"{_lb2.day:02d} " + (MON_ID_F2 if lang == "id" else MONTHS_EN)[_lb2.month - 1])
+            _lo = {"en": f"52-wk low {tech['lo52']} on {_ls}",
+                   "id": f"terendah 52 minggu {tech['lo52']} pada {_ls}",
+                   "zh": f"52 周低点 {tech['lo52']}（{tech['lo_date'][5:]}）"}[lang]
+            _vo = (f"{tech['avgvol20'] / 100:.3f} 亿股" if lang == "zh"
+                   else num(tech["avgvol20"], 1, "," if lang == "id" else ".") +
+                   (" juta saham" if lang == "id" else "M shares"))
+            ev[-1] = [_lb,
+                      {"en": f"Close {price} ({chg_pct:+.1f}%); {_lo}; 20d avg vol {_vo}",
+                       "id": f"Tutup {price} ({num(chg_pct, 1, ',')}%); {_lo}; vol rata-rata 20h {_vo}",
+                       "zh": f"收盘 {price}（{chg_pct:+.1f}%）；{_lo}；20 日均量 {_vo}"}[lang]]
+        if ev and v.get("events_last") != date_str:
+            _ld = datetime.strptime(tech["lo_date"], "%Y-%m-%d")
+            _ld_s = (f"{_ld.day:02d} " +
+                     (["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"]
+                      if lang == "id" else MONTHS_EN)[_ld.month - 1])
+            lo_txt = {"en": f"52-wk low {tech['lo52']} on {_ld_s}",
+                      "id": f"terendah 52 minggu {tech['lo52']} pada {_ld_s}",
+                      "zh": f"52 周低点 {tech['lo52']}（{tech['lo_date'][5:]}）"}[lang]
+            vol_txt = (f"{tech['avgvol20'] / 100:.3f} 亿股" if lang == "zh"
+                       else num(tech["avgvol20"], 1, dec) + (" juta saham" if lang == "id" else "M shares"))
+            MON_ID_F = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"]
+            d0 = datetime.fromtimestamp(bars[-1][0], tz=WIB)
+            label = (date_str if lang == "zh" else
+                     f"{d0.day} {MON_ID_F[d0.month - 1] if lang == 'id' else MONTHS_EN[d0.month - 1]} {d0.year}")
+            row = [label,
+                   {"en": f"Close {price} ({chg_pct:+.1f}%); {lo_txt}; 20d avg vol {vol_txt}",
+                    "id": f"Tutup {price} ({num(chg_pct, 1, dec)}%); {lo_txt}; vol rata-rata 20h {vol_txt}",
+                    "zh": f"收盘 {price}（{chg_pct:+.1f}%）；{lo_txt}；20 日均量 {vol_txt}"}[lang]]
+            ev.append(row)
+            del ev[:-6]
+            v["events_last"] = date_str
+            print(f"VTXT.{lang}: appended event {date_str}")
 
-    # Refresh GLOS worked-example multiples at the live price
-    if "GLOS" in dj and "terms" in dj["GLOS"]:
-        terms = dj["GLOS"]["terms"]
-
-        def _sub(idx, pat, repl):
-            if idx < len(terms):
-                terms[idx]["x"] = re.sub(pat, repl, terms[idx]["x"])
-
-        _sub(1, r"~[\d.]+x on FY25", f"~{ev_ebitda:.1f}x on FY25")
-        _sub(6, r"[\d.]+x at \d+ IDR", f"{pe:.1f}x at {price} IDR")
-        _sub(7, r"[\d.]+x at \d+ IDR", f"{pb_p:.2f}x at {price} IDR")
-        _sub(56, r"[\d.]+% at \d+ IDR", f"{dy_pct:.1f}% at {price} IDR")
-        _sub(57, r"[\d.]+% at \d+ IDR", f"{dy_pct:.1f}% at {price} IDR")
-        _sub(97, r"[\d,]+% pada \d+ IDR", f"{dy_pct:.1f}".replace(".", ",") + f"% pada {price} IDR")
-        _sub(115, r"[\d.]+%@\d+ 盾", f"{dy_pct:.1f}%@{price} 盾")
+    # ---------------- inline mirror inside index.html
+    with open(HTML_FILE, "r", encoding="utf-8-sig") as f:
+        html = f.read()
+    html, done = rebuild_inline(html, dj, list(dj.keys()))
+    if len(done) != len(dj):
+        raise AssertionError(f"inline rebuild covered {len(done)} of {len(dj)} blocks")
+    # verify: every block re-parsed from the HTML must equal data.json
+    for name in done:
+        pat = re.compile(r"^var " + re.escape(name) + r" = ", re.M)
+        m = pat.search(html)
+        b, e = _literal_span(html, m.end())
+        if json.loads(html[b:e]) != dj[name]:
+            raise AssertionError(f"inline block {name} does not round-trip")
+    print(f"inline mirror rebuilt: {len(done)} blocks, round-trip ok")
 
     with open(DATA_FILE, "w", encoding="utf-8-sig") as f:
         json.dump(dj, f, ensure_ascii=False, indent=1)
+    with open(HTML_FILE, "w", encoding="utf-8-sig", newline="") as f:
+        f.write(html)
+    print(f"updated {price} (prev {prev_price}, {date_str}); DMAS {dprice}, BEST {bprice}, LPCK {lprice}")
+    print(f"  P/E {pe:.1f}x  P/B {pb_p:.2f}x  P/S {ps:.2f}x  yield {dy_pct:.1f}%  "
+          f"EV/EBITDA {ev_ebitda:.1f}x  52w {chg52:+.1f}%  YTD {ytd:+.1f}%")
 
-    print(f"Updated price: {price} (prev: {prev_price}, date: {date_str}); DMAS {dprice}, BEST {bprice}, LPCK {lprice}")
 
 if __name__ == "__main__":
     main()

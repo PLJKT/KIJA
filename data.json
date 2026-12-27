@@ -832,9 +832,9 @@
    "en": [
     {
      "l": "Market cap",
-     "v": 2.2,
+     "v": 2.17,
      "u": "IDR tn",
-     "d": "2.17T at 104",
+     "d": "20.82 bn shares x 104",
      "c": "flat"
     },
     {
@@ -855,14 +855,14 @@
      "l": "P/B",
      "v": "0.34x",
      "u": "",
-     "d": "0.34x parent BVPS 302.4",
+     "d": "parent BVPS 302.4 (9M26); total equity 389.2 → 0.27x",
      "c": "flat"
     },
     {
      "l": "P/E (FY25 EPS 20.55)",
      "v": 5.1,
      "u": "x",
-     "d": "5.1x on FY25 EPS 20.55",
+     "d": "TTM ~10.4x on EPS 9.96",
      "c": "flat"
     },
     {
@@ -876,9 +876,9 @@
    "id": [
     {
      "l": "Kapitalisasi pasar",
-     "v": 2.2,
+     "v": 2.17,
      "u": "Rp tn",
-     "d": "2.17T di 104",
+     "d": "20,82 bn shares x 104",
      "c": "flat"
     },
     {
@@ -899,14 +899,14 @@
      "l": "P/B",
      "v": "0,34x",
      "u": "",
-     "d": "0.34x BVPS induk 302.4",
+     "d": "BVPS induk 302.4 (9M26); ekuitas total 389.2 → 0,27x",
      "c": "flat"
     },
     {
      "l": "P/E (EPS FY25 20.55)",
      "v": 5.1,
      "u": "x",
-     "d": "5.1x EPS FY25 20.55",
+     "d": "TTM ~10,4x on EPS 9,96",
      "c": "flat"
     },
     {
@@ -920,9 +920,9 @@
    "zh": [
     {
      "l": "市值",
-     "v": 2.2,
+     "v": 2.17,
      "u": "万亿盾",
-     "d": "2.17T @ 104",
+     "d": "20.82B 股 × 104",
      "c": "flat"
     },
     {
@@ -943,14 +943,14 @@
      "l": "市净率",
      "v": "0.34x",
      "u": "",
-     "d": "0.34x 母公司 BVPS 302.4",
+     "d": "母公司 BVPS 302.4（9M26）；总权益 BVPS 389.2 → 0.27x",
      "c": "flat"
     },
     {
      "l": "市盈率（FY25 EPS 20.55）",
      "v": 5.1,
      "u": "x",
-     "d": "5.1x FY25 EPS 20.55",
+     "d": "TTM 约 10.4x（EPS 9.96）",
      "c": "flat"
     },
     {
@@ -3797,8 +3797,6 @@
  },
  "VAL": {
   "months": [
-   "Nov-25",
-   "Dec-25",
    "Jan-26",
    "Feb-26",
    "Mar-26",
@@ -3809,11 +3807,10 @@
    "Aug-26",
    "Sep-26",
    "Oct-26",
-   "Nov-26"
+   "Nov-26",
+   "Dec-26"
   ],
   "close": [
-   180,
-   210,
    228,
    206,
    174,
@@ -3824,11 +3821,10 @@
    216,
    159,
    108,
+   113,
    104
   ],
   "vol": [
-   139.8,
-   5330.1,
    10869.6,
    2606.3,
    1973.1,
@@ -3839,17 +3835,10 @@
    15431.0,
    6388.7,
    4095.0,
-   1531.8
+   2059.7,
+   1206.3
   ],
   "range": [
-   [
-    179,
-    188
-   ],
-   [
-    167,
-    262
-   ],
    [
     200,
     364
@@ -3893,6 +3882,10 @@
    [
     102,
     123
+   ],
+   [
+    103,
+    126
    ]
   ]
  },
@@ -4547,7 +4540,7 @@
     ],
     [
      "Beta (5Y) / RSI",
-     "0.25 / 38.2"
+     "38.2"
     ],
     [
      "50-DMA / 200-DMA",
@@ -4590,7 +4583,7 @@
      "5.1",
      "9.2",
      "30.4",
-     "9.2"
+     "10.5"
     ],
     [
      "P/S (x)",
@@ -4615,7 +4608,7 @@
     ],
     [
      "YTD 2026 price",
-     "-50% (210.0 → 104)",
+     "-50% (210 → 104)",
      "19% (129 → 153)",
      "-14% (111 → 95)",
      "-23% (575 → 440)"
@@ -4660,10 +4653,6 @@
    ],
    "events": [
     [
-     "Oct–Dec 2025",
-     "Range 180–210; Dec-25 closes 210, market cap ~4.37tn (FY25 annual report)"
-    ],
-    [
      "Jan 2026",
      "Spike: +62% in a week (Katadata), 52-wk high 364 intraday; Sucor projection up to 550"
     ],
@@ -4682,8 +4671,13 @@
     [
      "26 Nov 2026",
      "Close 109 (0.0%); 52-wk low 102 on 04 Nov; 20d avg vol 114.3M shares"
+    ],
+    [
+     "23 Dec 2026",
+     "Close 104 (-3.7%); 52-wk low 102 on 04 Nov; 20d avg vol 67.7M shares"
     ]
-   ]
+   ],
+   "events_last": "2026-12-23"
   },
   "id": {
    "statsH": [
@@ -4713,7 +4707,7 @@
     ],
     [
      "Beta (5Y) / RSI",
-     "0,25 / 38,2"
+     "38,2"
     ],
     [
      "50-DMA / 200-DMA",
@@ -4756,7 +4750,7 @@
      "5,1",
      "9,2",
      "30,4",
-     "9,2"
+     "10,5"
     ],
     [
      "P/S (x)",
@@ -4781,7 +4775,7 @@
     ],
     [
      "Perubahan harga YTD 2026",
-     "-50% (210.0 → 104)",
+     "-50% (210 → 104)",
      "19% (129 → 153)",
      "-14% (111 → 95)",
      "-23% (575 → 440)"
@@ -4826,10 +4820,6 @@
    ],
    "events": [
     [
-     "Okt–Des 2025",
-     "Kisaran 180–210; Des-25 tutup 210, kapitalisasi ~4,37tn (laporan tahunan FY25)"
-    ],
-    [
      "Jan 2026",
      "Lonjakan: +62% sepekan (Katadata), tertinggi 52 minggu 364 intraday; proyeksi Sucor hingga 550"
     ],
@@ -4848,8 +4838,13 @@
     [
      "26 Nov 2026",
      "Tutup 109 (0,0%); terendah 52 minggu 102 pada 04 Nov; vol rata-rata 20h 114,3 juta saham"
+    ],
+    [
+     "23 Des 2026",
+     "Tutup 104 (-3,7%); terendah 52 minggu 102 pada 04 Nov; vol rata-rata 20h 67,7 juta saham"
     ]
-   ]
+   ],
+   "events_last": "2026-12-23"
   },
   "zh": {
    "statsH": [
@@ -4879,7 +4874,7 @@
     ],
     [
      "Beta（5Y）/ RSI",
-     "0.25 / 38.2"
+     "38.2"
     ],
     [
      "50 日均线 / 200 日均线",
@@ -4922,7 +4917,7 @@
      "5.1",
      "9.2",
      "30.4",
-     "9.2"
+     "10.5"
     ],
     [
      "市销率（x）",
@@ -4947,7 +4942,7 @@
     ],
     [
      "2026 年至今股价",
-     "-50%（210.0 → 104）",
+     "-50%（210 → 104）",
      "19%（129 → 153）",
      "-14%（111 → 95）",
      "-23%（575 → 440）"
@@ -4992,10 +4987,6 @@
    ],
    "events": [
     [
-     "2025-10 至 12 月",
-     "区间 180–210；2025-12 收于 210，市值约 4.37T（FY25 年报）"
-    ],
-    [
      "2026-01",
      "异动：单周 +62%（Katadata），52 周高点盘中 364；Sucor 当时预测最高 550"
     ],
@@ -5014,8 +5005,13 @@
     [
      "2026-11-26",
      "收盘 109（0.0%）；52 周低点 102（11-04）；20 日均量 1.143 亿股"
+    ],
+    [
+     "2026-12-23",
+     "收盘 104（-3.7%）；52 周低点 102（11-04）；20 日均量 0.677 亿股"
     ]
-   ]
+   ],
+   "events_last": "2026-12-23"
   }
  },
  "NXT": {
@@ -5084,12 +5080,12 @@
   "en": {
    "h": "Valuation Illustration",
    "sub": "EV/EBITDA · P/E · P/B · SOTP · NAV vs. market price — illustrative only, not investment advice",
-   "disc": "Based on audited FY2025 results and the 26 Nov 2026 close of 109.0 IDR. Weighted shares 20.59 bn (20.82 bn issued); parent BVPS 304.1; EPS 20.55; EBITDA 1,735.5 bn; net debt (9M26) 1,710.1 bn (debt 4,863.8 − cash 3,153.7). Market cap uses 20.82 bn issued shares; FY25 EPS/BVPS use 20.59 bn weighted (9M26 BVPS uses 20.82 bn issued). EV/EBITDA net-debt basis uses the 9M26 figure.",
+   "disc": "Based on audited FY2025 results and {{PDCLOSE}}. Weighted shares 20.59 bn (20.82 bn issued); parent BVPS 304.1; EPS 20.55; EBITDA 1,735.5 bn; net debt (9M26) 1,710.1 bn (debt 4,863.8 − cash 3,153.7). Market cap uses 20.82 bn issued shares; FY25 EPS/BVPS use 20.59 bn weighted (9M26 BVPS uses 20.82 bn issued). EV/EBITDA net-debt basis uses the 9M26 figure.",
    "inputsH": "Inputs (audited FY2025 unless noted)",
    "inputs": [
     [
-     "Price (26 Nov 2026)",
-     "109.0 IDR"
+     "Price ({{PD}})",
+     "{{PX1}} IDR"
     ],
     [
      "Shares (issued / weighted)",
@@ -5112,8 +5108,8 @@
      "1,710.1 bn"
     ],
     [
-     "Market cap @ 109",
-     "≈ 2,269B (20.82 bn shares)"
+     "Market cap @ {{PX}}",
+     "≈ {{MKB}}B (20.82 bn shares)"
     ]
    ],
    "methodH": "Methods & assumptions (low / base / high)",
@@ -5127,17 +5123,17 @@
     ],
     [
      "P/B (0.5x / 0.6x / 0.8x)",
-     "Audited parent BVPS 304.1; 0.6x = ~1.7x current P/B (0.36x)",
+     "Audited parent BVPS 304.1; 0.6x = ~1.7x current P/B ({{PBP}}x)",
      "152.1",
      "182.5",
      "243.3"
     ],
     [
      "EBITDA multiple (4.24x / 6.32x / 10.44x)",
-     "FY25 EBITDA 1,735.5 × 4.24x / 6.32x / 10.44x = EV; less 9M26 net debt 1,710.1 → equity value; ÷ 20.59 bn shares. Consolidated basis — no NCI haircut.",
-     "274.7",
-     "449.9",
-     "797.0"
+     "FY25 EBITDA 1,735.5 × 4.24x / 6.32x / 10.44x = EV; less 9M26 net debt 1,710.1 → equity value; ÷ 20.82 bn shares. Consolidated basis — no NCI haircut.",
+     "271.3",
+     "444.7",
+     "788.1"
     ],
     [
      "SOTP",
@@ -5155,68 +5151,68 @@
     ]
    ],
    "weightNote": "Weighted fair value = 35% P/E + 25% P/B + 30% EV/EBITDA + 10% SOTP. Asset revaluation ceiling is shown separately as a book-value cross-check, not a liquidation estimate.",
-   "compH": "Comparison with market price (109.0)",
+   "compH": "Comparison with market price ({{PX1}})",
    "comp": [
     [
      "P/E (base 8x)",
      "164.4",
-     "+50.8%",
-     "+33.7%",
+     "+58.1%",
+     "+36.7%",
      "Market below 8x multiple"
     ],
     [
      "P/B (base 0.6x)",
      "182.5",
-     "+67.4%",
-     "+40.3%",
-     "Market at 0.36x book, below 0.6x assumption"
+     "+75.5%",
+     "+43.0%",
+     "Market at {{PBP}}x book, below 0.6x assumption"
     ],
     [
      "EV/EBITDA (base 6.32x)",
-     "449.9",
-     "+312.8%",
-     "+75.8%",
+     "444.7",
+     "+327.6%",
+     "+76.6%",
      "Consolidated EV, no NCI haircut"
     ],
     [
      "SOTP (Sucor)",
      "250.0",
-     "+129.4%",
-     "+56.4%",
+     "+140.4%",
+     "+58.4%",
      "Broker buy target"
     ],
     [
      "NAV (base 1.5x)",
      "428.9",
-     "+293.5%",
-     "+74.6%",
+     "+312.4%",
+     "+75.8%",
      "Land at 1.5x book — parent-basis, NCI already excluded"
     ],
     [
      "Weighted (base)",
-     "263.1",
-     "+141.4%",
-     "+58.6%",
+     "261.6",
+     "+151.5%",
+     "+60.2%",
      "Illustrative fair value"
     ]
    ],
-   "impliedH": "Implied multiples at 109.0",
+   "impliedH": "Implied multiples at {{PX1}}",
    "implied": [
     [
      "Implied P/E (FY25 EPS 20.55)",
-     "5.3x"
+     "{{PE}}x"
     ],
     [
      "Implied P/B (parent BVPS 304.1)",
-     "0.36x"
+     "{{PBP}}x"
     ],
     [
      "Implied P/B (total equity BVPS 395.6)",
-     "0.28x"
+     "{{PBT}}x"
     ],
     [
-     "EV/EBITDA (FY25): (2,269 + 1,710.1) / 1,735.5",
-     "~2.3x"
+     "EV/EBITDA (FY25): ({{MKB}} + 1,710.1) / 1,735.5",
+     "~{{EVE}}x"
     ]
    ],
    "keyH": "Key sensitivities & caveats",
@@ -5231,12 +5227,12 @@
   "id": {
    "h": "Ilustrasi Valuasi",
    "sub": "EV/EBITDA · P/E · P/B · SOTP · NAV dibanding harga pasar — hanya ilustrasi, bukan saran investasi",
-   "disc": "Berdasarkan hasil audit FY2025 dan harga penutupan 26 Nov 2026 sebesar 109,0 IDR. Saham tertimbang 20,59 miliar (20,82 miliar beredar); BVPS induk 304,1; EPS 20,55; EBITDA 1.735,5 miliar; utang bersih (9M26) 1.710,1 miliar (utang 4.863,8 − kas 3.153,7). Kapitalisasi pasar memakai 20,82 miliar saham beredar; EPS/BVPS FY25 memakai 20,59 miliar tertimbang (BVPS 9M26 memakai 20,82 miliar saham beredar). Basis utang bersih EV/EBITDA memakai angka 9M26.",
+   "disc": "Berdasarkan hasil audit FY2025 dan {{PDCLOSE}}. Saham tertimbang 20,59 miliar (20,82 miliar beredar); BVPS induk 304,1; EPS 20,55; EBITDA 1.735,5 miliar; utang bersih (9M26) 1.710,1 miliar (utang 4.863,8 − kas 3.153,7). Kapitalisasi pasar memakai 20,82 miliar saham beredar; EPS/BVPS FY25 memakai 20,59 miliar tertimbang (BVPS 9M26 memakai 20,82 miliar saham beredar). Basis utang bersih EV/EBITDA memakai angka 9M26.",
    "inputsH": "Masukan (audit FY2025 kecuali disebut)",
    "inputs": [
     [
-     "Harga (26 Nov 2026)",
-     "109,0 IDR"
+     "Harga ({{PD}})",
+     "{{PX1}} IDR"
     ],
     [
      "Saham (beredar / tertimbang)",
@@ -5259,8 +5255,8 @@
      "1.710,1 miliar"
     ],
     [
-     "Kapitalisasi pasar @ 109",
-     "≈ 2.269 miliar (20,82 miliar saham)"
+     "Kapitalisasi pasar @ {{PX}}",
+     "≈ {{MKB}} miliar (20,82 miliar saham)"
     ]
    ],
    "methodH": "Metode & asumsi (rendah / dasar / tinggi)",
@@ -5274,17 +5270,17 @@
     ],
     [
      "P/B (0,5x / 0,6x / 0,8x)",
-     "BVPS induk audit 304,1; 0,6x = ~1,7x P/B saat ini (0,36x)",
+     "BVPS induk audit 304,1; 0,6x = ~1,7x P/B saat ini ({{PBP}}x)",
      "152,1",
      "182,5",
      "243,3"
     ],
     [
      "Kelipatan EBITDA (4,24x / 6,32x / 10,44x)",
-     "EBITDA FY25 1.735,5 × 4,24x / 6,32x / 10,44x = EV; dikurangi utang bersih 9M26 1.710,1 → nilai ekuitas; ÷ 20,59 miliar saham. Basis konsolidasi — tanpa potongan KNP.",
-     "274,7",
-     "449,9",
-     "797,0"
+     "EBITDA FY25 1.735,5 × 4,24x / 6,32x / 10,44x = EV; dikurangi utang bersih 9M26 1.710,1 → nilai ekuitas; ÷ 20,82 miliar saham. Basis konsolidasi — tanpa potongan KNP.",
+     "271,3",
+     "444,7",
+     "788,1"
     ],
     [
      "SOTP",
@@ -5302,68 +5298,68 @@
     ]
    ],
    "weightNote": "Nilai wajar tertimbang = 35% P/E + 25% P/B + 30% EV/EBITDA + 10% SOTP. Batas valuasi aset ditampilkan terpisah sebagai pembanding nilai buku, bukan estimasi likuidasi.",
-   "compH": "Perbandingan dengan harga pasar (109,0)",
+   "compH": "Perbandingan dengan harga pasar ({{PX1}})",
    "comp": [
     [
      "P/E (base 8x)",
      "164,4",
-     "+50,8%",
-     "+33,7%",
+     "+58,1%",
+     "+36,7%",
      "Pasar di bawah kelipatan 8x"
     ],
     [
      "P/B (base 0.6x)",
      "182,5",
-     "+67,4%",
-     "+40,3%",
-     "Pasar di 0,36x buku, di bawah asumsi 0,6x"
+     "+75,5%",
+     "+43,0%",
+     "Pasar di {{PBP}}x buku, di bawah asumsi 0,6x"
     ],
     [
      "EV/EBITDA (dasar 6,32x)",
-     "449,9",
-     "+312,8%",
-     "+75,8%",
+     "444,7",
+     "+327,6%",
+     "+76,6%",
      "EV konsolidasi, tanpa potongan KNP"
     ],
     [
      "SOTP (Sucor)",
      "250,0",
-     "+129,4%",
-     "+56,4%",
+     "+140,4%",
+     "+58,4%",
      "Target beli broker"
     ],
     [
      "NAV (base 1.5x)",
      "428,9",
-     "+293,5%",
-     "+74,6%",
+     "+312,4%",
+     "+75,8%",
      "Tanah pada 1,5x nilai buku — basis induk, KNP sudah dikeluarkan"
     ],
     [
      "Weighted (base)",
-     "263,1",
-     "+141,4%",
-     "+58,6%",
+     "261,6",
+     "+151,5%",
+     "+60,2%",
      "Nilai wajar ilustratif"
     ]
    ],
-   "impliedH": "Kelipatan tersirat pada 109,0",
+   "impliedH": "Kelipatan tersirat pada {{PX1}}",
    "implied": [
     [
      "P/E tersirat (EPS FY25 20,55)",
-     "5,3x"
+     "{{PE}}x"
     ],
     [
      "P/B tersirat (BVPS induk 304,1)",
-     "0,36x"
+     "{{PBP}}x"
     ],
     [
      "P/B tersirat (BVPS ekuitas total 395,6)",
-     "0,28x"
+     "{{PBT}}x"
     ],
     [
-     "EV/EBITDA (FY25): (2.269 + 1.710,1) / 1.735,5",
-     "~2,3x"
+     "EV/EBITDA (FY25): ({{MKB}} + 1.710,1) / 1.735,5",
+     "~{{EVE}}x"
     ]
    ],
    "keyH": "Sensitivitas & catatan utama",
@@ -5378,12 +5374,12 @@
   "zh": {
    "h": "估值测算",
    "sub": "EV/EBITDA · P/E · P/B · SOTP · NAV 与现价对比 —— 仅作说明性估算，不构成投资建议",
-   "disc": "基于 FY2025 审计结果与 2026-11-26 收盘价 109.0 盾。加权股本 20.59B（发行 20.82B）；母公司 BVPS 304.1；EPS 20.55；EBITDA 1,735.5B；净负债（9M26）1,710.1B（债务 4,863.8 − 现金 3,153.7）。市值按发行 20.82B 股计算；FY25 EPS/BVPS 按加权 20.59B 股（9M26 BVPS 按 20.82B 发行股）。EV/EBITDA 净负债口径采用 9M26 数字。",
+   "disc": "基于 FY2025 审计结果与 {{PDCLOSE}}。加权股本 20.59B（发行 20.82B）；母公司 BVPS 304.1；EPS 20.55；EBITDA 1,735.5B；净负债（9M26）1,710.1B（债务 4,863.8 − 现金 3,153.7）。市值按发行 20.82B 股计算；FY25 EPS/BVPS 按加权 20.59B 股（9M26 BVPS 按 20.82B 发行股）。EV/EBITDA 净负债口径采用 9M26 数字。",
    "inputsH": "输入（FY2025 审计口径，另有注明除外）",
    "inputs": [
     [
-     "现价（2026-11-26）",
-     "109.0 盾"
+     "现价（{{PD}}）",
+     "{{PX1}} 盾"
     ],
     [
      "股本（发行 / 加权）",
@@ -5406,8 +5402,8 @@
      "1,710.1B"
     ],
     [
-     "市值 @109",
-     "≈ 2,269B（20.82B 股）"
+     "市值 @{{PX}}",
+     "≈ {{MKB}}B（20.82B 股）"
     ]
    ],
    "methodH": "方法与假设（低 / 基准 / 高）",
@@ -5421,17 +5417,17 @@
     ],
     [
      "P/B（0.5x / 0.6x / 0.8x）",
-     "审计母公司每股净资产 304.1；0.6x ≈ 当前 P/B（0.36x）的 1.7 倍",
+     "审计母公司每股净资产 304.1；0.6x ≈ 当前 P/B（{{PBP}}x）的 1.7 倍",
      "152.1",
      "182.5",
      "243.3"
     ],
     [
      "EBITDA 倍数（4.24x / 6.32x / 10.44x）",
-     "FY25 EBITDA 1,735.5 × 4.24x / 6.32x / 10.44x = 企业价值；减 9M26 净负债 1,710.1 → 股权价值；÷ 20.59B 股。合并口径，未扣少数股东权益。",
-     "274.7",
-     "449.9",
-     "797.0"
+     "FY25 EBITDA 1,735.5 × 4.24x / 6.32x / 10.44x = 企业价值；减 9M26 净负债 1,710.1 → 股权价值；÷ 20.82B 股。合并口径，未扣少数股东权益。",
+     "271.3",
+     "444.7",
+     "788.1"
     ],
     [
      "SOTP",
@@ -5449,68 +5445,68 @@
     ]
    ],
    "weightNote": "加权公允价值 = 35% P/E + 25% P/B + 30% EV/EBITDA + 10% SOTP。资产重估上限单列，作为账面价值对照，非清算估值。",
-   "compH": "与市价对比（109.0）",
+   "compH": "与市价对比（{{PX1}}）",
    "comp": [
     [
      "P/E (base 8x)",
      "164.4",
-     "+50.8%",
-     "+33.7%",
+     "+58.1%",
+     "+36.7%",
      "股价低于 8x 倍数"
     ],
     [
      "P/B (base 0.6x)",
      "182.5",
-     "+67.4%",
-     "+40.3%",
-     "市价 0.36x 账面，低于 0.6x 假设"
+     "+75.5%",
+     "+43.0%",
+     "市价 {{PBP}}x 账面，低于 0.6x 假设"
     ],
     [
      "EV/EBITDA（基准 6.32x）",
-     "449.9",
-     "+312.8%",
-     "+75.8%",
+     "444.7",
+     "+327.6%",
+     "+76.6%",
      "合并 EV，未扣少数股东权益"
     ],
     [
      "SOTP (Sucor)",
      "250.0",
-     "+129.4%",
-     "+56.4%",
+     "+140.4%",
+     "+58.4%",
      "券商买入目标"
     ],
     [
      "NAV（基准 1.5x）",
      "428.9",
-     "+293.5%",
-     "+74.6%",
+     "+312.4%",
+     "+75.8%",
      "土地按账面 1.5x 重估——归母口径，已剔除少数股东权益"
     ],
     [
      "Weighted (base)",
-     "263.1",
-     "+141.4%",
-     "+58.6%",
+     "261.6",
+     "+151.5%",
+     "+60.2%",
      "示例公允价值"
     ]
    ],
-   "impliedH": "按 109.0 反推的倍数",
+   "impliedH": "按 {{PX1}} 反推的倍数",
    "implied": [
     [
      "隐含市盈率（FY25 EPS 20.55）",
-     "5.3x"
+     "{{PE}}x"
     ],
     [
      "隐含市净率（母公司 304.1）",
-     "0.36x"
+     "{{PBP}}x"
     ],
     [
      "隐含市净率（总权益 395.6）",
-     "0.28x"
+     "{{PBT}}x"
     ],
     [
-     "EV/EBITDA（FY25）：(2,269 + 1,710.1) / 1,735.5",
-     "~2.3x"
+     "EV/EBITDA（FY25）：({{MKB}} + 1,710.1) / 1,735.5",
+     "~{{EVE}}x"
     ]
    ],
    "keyH": "关键敏感性与提示",
@@ -5534,7 +5530,7 @@
     "Liabilities (bn)",
     "Parent value (bn)",
     "Per share (IDR)",
-    "vs 109.0",
+    "vs {{PX1}}",
     "Safety margin"
    ],
    "rows": [
@@ -5596,7 +5592,7 @@
     "Liabilitas (miliar)",
     "Nilai ekuitas induk (miliar)",
     "Per saham (IDR)",
-    "vs 109,0",
+    "vs {{PX1}}",
     "Margin aman"
    ],
    "rows": [
@@ -5658,7 +5654,7 @@
     "负债（十亿盾）",
     "母公司权益价值（十亿盾）",
     "每股（盾）",
-    "较 109.0",
+    "较 {{PX1}}",
     "安全边际"
    ],
    "rows": [
@@ -5714,7 +5710,7 @@
  "KEYP": {
   "en": {
    "h": "Key parameters (Bloomberg-standard fields)",
-   "sub": "Delayed public market data; price-derived rows recalculated at the 26 Nov 2026 close; other parameters are 9M26 (30 Sep 2026) snapshots — audited FY25 shown where materially different",
+   "sub": "Delayed public market data; price-derived rows recalculated at the {{PD}} close; other parameters are 9M26 (30 Sep 2026) snapshots — audited FY25 shown where materially different",
    "hd": [
     "Parameter",
     "Value",
@@ -5729,7 +5725,7 @@
     [
      "Market capitalization",
      "2.17 tn IDR @ 104",
-     "Recalculated at latest close; 20.82 bn issued shares"
+     "104 x 20.82 bn issued shares; the 20.59 bn figure is the FY25 weighted average, used for EPS only"
     ],
     [
      "Shares outstanding",
@@ -5759,27 +5755,27 @@
     [
      "P/E (FY25 audited)",
      "5.1x",
-     "104 / 20.55 on FY25; TTM ≈10.4x on EPS 9.96"
+     "104 / 20.55 on FY25 parent EPS; TTM ~10.4x on EPS 9.96"
     ],
     [
      "Price / book",
      "0.34x",
-     "Parent BVPS 302.4 (9M26); 0.27x total equity 389.2"
+     "parent BVPS 302.4 (9M26, 6,295.1bn / 20.82bn); 0.27x on total equity BVPS 389.2"
     ],
     [
      "Price / sales",
      "0.42x",
-     "104 × 20.82 / FY25 revenue 5,149.4"
+     "104 x 20.82 bn / FY25 revenue 5,149.4"
     ],
     [
      "EV / EV-EBITDA (FY25)",
-     "≈ 3.88 tn / ~2.2x",
-     "EV = mcap 2.17tn + net debt 1.71tn (9M26); FY25 EBITDA 1,735.5"
+     "~ 3.88 tn / ~2.2x",
+     "EV = mcap 2.17 tn + net debt 1.71 tn (9M26); FY25 EBITDA 1,735.5"
     ],
     [
      "Dividend",
-     "2.03 IDR; yield 2.0%; payout 9.9%",
-     "Yahoo; ex-div 17 Jun 2026; payout = 2.03 / 20.55"
+     "2.03 IDR; yield 2.0%; payout 9.9% / 10.0%",
+     "payout 2.03/20.55 = 9.9% per share; 42.3bn total dividend / 423.2bn parent net profit = 10.0%; ex-div 17 Jun 2026"
     ],
     [
      "ROE / ROA (TTM)",
@@ -5793,13 +5789,13 @@
     ],
     [
      "52-week range",
-     "102–364 IDR",
+     "102-364 IDR",
      "Yahoo & S&P; all-time high 405.5"
     ],
     [
      "52-week change / YTD 2026",
      "-48.0% / -50.5%",
-     "Yahoo; YTD = 210 → 104"
+     "Yahoo; 52w base 200.0 (2025-12-23); YTD base 210"
     ],
     [
      "Avg daily volume",
@@ -5830,7 +5826,7 @@
   },
   "id": {
    "h": "Parameter Kunci (bidang standar Bloomberg)",
-   "sub": "Data pasar publik tertunda; baris turunan harga dihitung ulang pada penutupan 26 Nov 2026; parameter lain cuplikan 9M26 (30 Sep 2026) — FY25 audit ditampilkan bila berbeda material",
+   "sub": "Data pasar publik tertunda; baris turunan harga dihitung ulang pada penutupan {{PD}}; parameter lain cuplikan 9M26 (30 Sep 2026) — FY25 audit ditampilkan bila berbeda material",
    "hd": [
     "Parameter",
     "Nilai",
@@ -5844,8 +5840,8 @@
     ],
     [
      "Kapitalisasi pasar",
-     "2.17 tn Rp @ 104",
-     "Dihitung ulang pada penutupan terbaru; 20,82 miliar saham diterbitkan"
+     "2,17 tn Rp @ 104",
+     "104 x 20,82 miliar saham diterbitkan; angka 20,59 miliar adalah rata-rata tertimbang FY25, hanya untuk EPS"
     ],
     [
      "Saham beredar",
@@ -5875,27 +5871,27 @@
     [
      "P/E (FY25 audit)",
      "5,1x",
-     "104 / 20,55 (FY25); TTM ≈10,4x pada EPS 9,96"
+     "104 / 20,55 EPS induk FY25; TTM ~10,4x pada EPS 9,96"
     ],
     [
      "Harga / buku",
      "0,34x",
-     "BVPS induk 302,4 (9M26); 0,27x ekuitas total 389,2"
+     "BVPS induk 302,4 (9M26, 6,295,1 miliar / 20,82 miliar); 0,27x pada BVPS ekuitas total 389,2"
     ],
     [
      "Harga / penjualan",
      "0,42x",
-     "104 × 20.82 / pendapatan FY25 5.149,4"
+     "104 x 20.82 miliar / pendapatan FY25 5.149.4"
     ],
     [
      "EV / EV-EBITDA (FY25)",
-     "≈ 3,88 triliun / ~2,2x",
-     "EV = kapitalisasi 2.17tn + utang bersih 1,71tn (9M26); EBITDA FY25 1.735,5"
+     "~ 3,88 triliun / ~2,2x",
+     "EV = kapitalisasi 2.17 tn + utang bersih 1.71 tn (9M26); FY25 EBITDA 1.735.5"
     ],
     [
      "Dividen",
-     "2,03 IDR; imbal hasil 2,0%; payout 9,9%",
-     "Yahoo; ex-div 17 Jun 2026; payout = 2,03 / 20,55"
+     "2,03 IDR; imbal hasil 2,0%; payout 9,9% / 10,0%",
+     "payout 2,03/20,55 = 9,9% per saham; dividen total 42,3 miliar / laba induk 423,2 miliar = 10,0%; ex-div 17 Jun 2026"
     ],
     [
      "ROE / ROA (TTM)",
@@ -5909,13 +5905,13 @@
     ],
     [
      "Kisaran 52 minggu",
-     "102–364 IDR",
+     "102-364 IDR",
      "Yahoo & S&P; tertinggi sepanjang masa 405,5"
     ],
     [
      "Perubahan 52-minggu / YTD 2026",
      "-48,0% / -50,5%",
-     "Yahoo; YTD = 210 → 104"
+     "Yahoo; 52w base 200,0 (2025-12-23); YTD base 210"
     ],
     [
      "Volume harian rata-rata",
@@ -5946,7 +5942,7 @@
   },
   "zh": {
    "h": "关键参数（Bloomberg 标准字段）",
-   "sub": "公开延迟行情；行情派生行按 2026-11-26 收盘重算；其余参数为 9M26（2026-09-30）快照——与审计 FY25 差异显著时并列列示",
+   "sub": "公开延迟行情；行情派生行按 {{PD}} 收盘重算；其余参数为 9M26（2026-09-30）快照——与审计 FY25 差异显著时并列列示",
    "hd": [
     "参数",
     "数值",
@@ -5961,7 +5957,7 @@
     [
      "市值",
      "2.17 万亿盾 @104",
-     "按最新收盘重算；已发行股本 20.82B"
+     "104 × 已发行 20.82B 股；20.59B 是 FY25 加权平均股本，仅用于 EPS"
     ],
     [
      "流通股本",
@@ -5991,17 +5987,17 @@
     [
      "市盈率（FY25 审计）",
      "5.1x",
-     "104 / 20.55（FY25）；TTM 市盈率约 10.4x（EPS 9.96）"
+     "104 / 20.55（FY25 母公司 EPS）；TTM 约 10.4x（EPS 9.96）"
     ],
     [
      "市净率",
      "0.34x",
-     "母公司 BVPS 302.4（9M26）；总权益 389.2 对应 0.27x"
+     "母公司 BVPS 302.4（9M26，6,295.1B / 20.82B 股）；总权益 BVPS 389.2 对应 0.27x"
     ],
     [
      "市销率",
      "0.42x",
-     "104 × 20.82 / FY25 营收 5,149.4"
+     "104 × 20.82B / FY25 营收 5,149.4"
     ],
     [
      "EV / EV-EBITDA（FY25）",
@@ -6010,8 +6006,8 @@
     ],
     [
      "股息",
-     "每股 2.03 盾；股息率 2.0%；派息率 9.9%",
-     "Yahoo；除息日 2026-06-17；派息率 = 2.03 / 20.55"
+     "每股 2.03 盾；股息率 2.0%；派息率 9.9% / 10.0%",
+     "派息率 2.03/20.55 = 9.9%（每股）；股利合计 42.3B / 归母净利 423.2B = 10.0%；除息日 2026-06-17"
     ],
     [
      "ROE / ROA（TTM）",
@@ -6025,13 +6021,13 @@
     ],
     [
      "52 周区间",
-     "102–364 盾",
+     "102-364 盾",
      "Yahoo 与 S&P；历史最高 405.5"
     ],
     [
      "52周涨跌 / 2026 年内",
      "-48.0% / -50.5%",
-     "Yahoo；YTD = 210 → 104"
+     "Yahoo；52w base 200.0 (2025-12-23)；YTD base 210"
     ],
     [
      "日均成交量",
@@ -6796,7 +6792,7 @@
    "date": "2026-12-23",
    "base": 575,
    "bvps": 1302.2,
-   "eps": 48,
+   "eps": 42.03,
    "rev": 4519.2,
    "shares": 5.1347,
    "dps": 0
@@ -6852,6 +6848,50 @@
    "icf": -537.8,
    "fcf": -497.9,
    "close": 3153.7
+  },
+  "kpi": {
+   "price": 104,
+   "prevClose": 108,
+   "date": "2026-12-23",
+   "chgPct": -3.7,
+   "mcapBn": 2165.3,
+   "mcapTn": 2.17,
+   "sharesIssuedBn": 20.82,
+   "sharesWeightedBn": 20.59,
+   "eps25": 20.55,
+   "epsTtm": 9.96,
+   "bvps9m": 302.4,
+   "bvpsTotal": 389.2,
+   "dps25": 2.03,
+   "payoutPerShare": 9.9,
+   "payoutTotal": 10.0,
+   "rev25": 5149.4,
+   "np25": 423.2,
+   "netDebt9m": 1710.1,
+   "ebitda25": 1735.5,
+   "pe": 5.1,
+   "pbParent": 0.34,
+   "pbTotal": 0.27,
+   "ps": 0.42,
+   "dy": 2.0,
+   "evBn": 3875.4,
+   "evEbitda": 2.2,
+   "ytdBase": 210,
+   "ytdPct": -50.5,
+   "firstClose": 200.0,
+   "firstDate": "2025-12-23",
+   "chg52Pct": -48.0,
+   "hi52": 364,
+   "lo52": 102,
+   "lo52Date": "2026-11-04",
+   "avgVol20": 67.7,
+   "windowStart": "Jan-26",
+   "windowEnd": "Dec-26",
+   "rsi14": 38.2,
+   "dma50": 113.4,
+   "dma200": 147.5,
+   "targetPrice": 250,
+   "upsidePct": 140
   }
  },
  "LBV": {
@@ -6862,7 +6902,7 @@
     "Value factor",
     "Land value (IDR bn)",
     "Per share (IDR)",
-    "vs 109.0",
+    "vs {{PX1}}",
     "Safety margin"
    ],
    "rows": [
@@ -6905,7 +6945,7 @@
     "Faktor nilai",
     "Nilai lahan (Rp miliar)",
     "Per saham (IDR)",
-    "vs 109,0",
+    "vs {{PX1}}",
     "Margin aman"
    ],
    "rows": [
@@ -6948,7 +6988,7 @@
     "价值系数",
     "土地价值（十亿盾）",
     "每股（盾）",
-    "对比 109.0",
+    "对比 {{PX1}}",
     "安全边际"
    ],
    "rows": [
@@ -6993,7 +7033,7 @@
    },
    {
     "p": "EV/EBITDA",
-    "x": "Enterprise Value / EBITDA — a valuation multiple comparing the total value of a business (market cap + debt − cash) to its operating earnings; KIJA ~2.2x on FY25."
+    "x": "Enterprise Value / EBITDA — a valuation multiple comparing the total value of a business (market cap + debt − cash) to its operating earnings; KIJA ~{{EVE}}x on FY25."
    },
    {
     "p": "EBITDA",
@@ -7013,11 +7053,11 @@
    },
    {
     "p": "P/E",
-    "x": "Price-to-Earnings ratio — share price divided by earnings per share; how much the market pays per unit of earnings (5.1x at 104 IDR on FY25 EPS)."
+    "x": "Price-to-Earnings ratio — share price divided by earnings per share; how much the market pays per unit of earnings ({{PE}}x at {{PX}} IDR on FY25 EPS)."
    },
    {
     "p": "P/B",
-    "x": "Price-to-Book ratio — share price divided by book value per share; below 1 means the stock trades below its accounting net asset value (0.34x at 104 IDR)."
+    "x": "Price-to-Book ratio — share price divided by book value per share; below 1 means the stock trades below its accounting net asset value ({{PBP}}x at {{PX}} IDR)."
    },
    {
     "p": "P/S",
@@ -7213,11 +7253,11 @@
    },
    {
     "p": "Dividend yield",
-    "x": "Dividend Yield — annual dividend per share ÷ share price; the income return from dividends (2.0% at 104 IDR)."
+    "x": "Dividend Yield — annual dividend per share ÷ share price; the income return from dividends ({{YLD}}% at {{PX}} IDR)."
    },
    {
     "p": "dividend yield",
-    "x": "Dividend Yield — annual dividend per share ÷ share price; the income return from dividends (2.0% at 104 IDR)."
+    "x": "Dividend Yield — annual dividend per share ÷ share price; the income return from dividends ({{YLD}}% at {{PX}} IDR)."
    },
    {
     "p": "net debt",
@@ -7377,7 +7417,7 @@
    },
    {
     "p": "Imbal hasil dividen",
-    "x": "Imbal hasil dividen = dividen per saham ÷ harga saham; imbal hasil dari dividen (2,0% pada 104 IDR)."
+    "x": "Imbal hasil dividen = dividen per saham ÷ harga saham; imbal hasil dari dividen ({{YLD}}% pada {{PX}} IDR)."
    },
    {
     "p": "Dewan Komisaris",
@@ -7449,7 +7489,7 @@
    },
    {
     "p": "股息率",
-    "x": "股息率 = 每股股息 ÷ 股价；来自分红的收益回报（2.0%@104 盾）。"
+    "x": "股息率 = 每股股息 ÷ 股价；来自分红的收益回报（{{YLD}}%@{{PX}} 盾）。"
    },
    {
     "p": "归母",
