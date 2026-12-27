@@ -286,7 +286,7 @@ def main():
     fy["lpck"] = {"price": lprice, "date": ldate, "base": None, "bvps": LPCK_BVPS,
                   "eps": round(LPCK_NP_BN / LPCK_SHARES_BN, 2), "rev": LPCK_REV_BN,
                   "shares": LPCK_SHARES_BN, "dps": LPCK_DPS}
-    # peer YTD bases come from the same 1y series (last December close of the prior year)
+    # peer YTD bases come from each peer's own 2y series (last December close of the prior year)
     for key, tk in (("dmas", DMAS_TICKER), ("best", BEST_TICKER), ("lpck", LPCK_TICKER)):
         rows, _ = fetch_bars(tk, "2y")
         mm = path(completed(rows))

@@ -1,5 +1,13 @@
 # KIJA Dashboard — Changelog (internal, not shown on page)
 
+## v1.23.9 - 2026-12-27
+Fourth `Capy` pass on `182dd73` (v1.23.8) returned FINAL CALL: GO with all seven residual items closed and one new P3 edge case. Closed here together with one stale comment; no further release was required before the next scheduled run.
+- **A failed fetch can no longer be reported as a successful load.** `_kpiCheck()` set the footer kind to `kpi` unconditionally, so a page whose `data.json` 404s and whose embedded copy is also missing a required key ended up claiming "Latest data.json loaded, but some fields are missing". A `DATA_FETCH_FAILED` flag is now set in `dataFallbackNote()` and cleared when a (late) response applies, and the `kpi` notice is skipped while it is set; the console warning still fires. Verified: 404 with `ytdBase` stripped from the embedded `FY` literal now shows the fetch notice, while a live `data.json` missing the same key still shows the `kpi` notice and an intact live load shows none.
+- Peer-base comment in `update_price.py` corrected: each peer base is read from that peer's own `2y` series, not "the same 1y series".
+- Footer bumped to `v1.23.9`. Capy's two cosmetic notes needed no code: `annotateTerms()` still annotates text inside `<script>` (invisible, predates v1.23.6, must be excluded when counting tooltips); chart canvases are checked only by DOM/text assertions, and no real scheduled Action has yet run on v1.23.7–v1.23.9.
+- Watch item for 2026-12-28: confirm the bot commit contains both `data.json` and `index.html`.
+
+
 ## v1.23.8 - 2026-12-27
 Third `Capy` pass on `9d6015f` (v1.23.7) returned SHIP with 9 of 13 items closed, 4 partly open and 3 new defects. All seven are closed here.
 - **Peer-date range actually works.** `{{PEERDATE}}` returned the first date in both branches; it now sorts the three close dates and renders `2026-12-22 – 2026-12-23` when they differ. v1.23.7's changelog claimed a range that did not exist — corrected here.

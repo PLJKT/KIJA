@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -450,7 +450,7 @@ footer a{color:var(--green)}
   <div data-i18n="ft_note"></div>
   <div data-i18n="disc" style="font-size:11px;color:#8a8f98;text-align:center;margin-top:10px;line-height:1.6"></div>
   <div id="data-note" style="font-size:10px;color:#c0392b;text-align:center;margin-top:4px"></div>
-  <div style="font-size:10px;color:#aab0b8;text-align:center;margin-top:6px">v1.23.8</div>
+  <div style="font-size:10px;color:#aab0b8;text-align:center;margin-top:6px">v1.23.9</div>
 </footer>
 
 <script>
@@ -2178,9 +2178,12 @@ function _kpiCheck(){
   }
   if (miss.length) {
     try { console.warn('[KIJA] FY.kpi 缺少字段，已回退到内置默认值：' + miss.join(',')); } catch (e) {}
-    DATA_NOTE_KIND = 'kpi';
-    DATA_NOTE_REASON = 'FY.kpi 缺字段 ' + miss.join(',');
-    _renderDataNote();
+    /* 抓取失败时页脚已写明"没能加载 data.json"，不要再被"字段不全"覆盖成加载成功 */
+    if (!DATA_FETCH_FAILED) {
+      DATA_NOTE_KIND = 'kpi';
+      DATA_NOTE_REASON = 'FY.kpi 缺字段 ' + miss.join(',');
+      _renderDataNote();
+    }
   }
   return miss;
 }
@@ -2301,6 +2304,7 @@ function applyData(d){
 var DATA_MODE = 'inline';   // 'live' = data.json 已加载；'inline' = 用内嵌副本
 var DATA_NOTE_REASON = '';
 var DATA_NOTE_KIND = 'fetch';   // 'fetch' = data.json 没拿到；'kpi' = 拿到了但字段不全
+var DATA_FETCH_FAILED = false;  // 一旦真的抓取失败，页脚提示以"没拿到"为准，不被"字段不全"覆盖
 function _renderDataNote(){
   var el = document.getElementById('data-note');
   if (!el) { return; }
@@ -2319,6 +2323,7 @@ function dataFallbackNote(reason){
   DATA_MODE = 'inline';
   try { console.warn('[KIJA] data.json 未加载，使用内嵌副本：' + reason); } catch (e) {}
   DATA_NOTE_KIND = 'fetch';
+  DATA_FETCH_FAILED = true;
   DATA_NOTE_REASON = reason || 'unknown';
   _renderDataNote();
 }
@@ -2339,6 +2344,7 @@ function loadData(cb){
       if (!parsed || !parsed.FY || !parsed.FY.kpi) { dataFallbackNote('data.json 缺少 FY.kpi'); fin(); return; }
       applyData(parsed);
       DATA_MODE = 'live';
+      DATA_FETCH_FAILED = false;
       DATA_NOTE_REASON = '';
       _renderDataNote();
       if (done) {                     // the 5 s guard already fired: repaint with the late data
