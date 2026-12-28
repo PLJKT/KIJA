@@ -5797,8 +5797,8 @@
     ],
     [
      "52-week change / YTD 2026",
-     "-48.0% / -50.5%",
-     "Yahoo; 52w base 200.0 (2025-12-23); YTD base 210"
+     "-49.0% / -50.5%",
+     "Yahoo; 52w base 204.0 (2025-12-29); YTD base 210"
     ],
     [
      "Avg daily volume",
@@ -5913,8 +5913,8 @@
     ],
     [
      "Perubahan 52-minggu / YTD 2026",
-     "-48,0% / -50,5%",
-     "Yahoo; 52w base 200,0 (2025-12-23); YTD base 210"
+     "-49,0% / -50,5%",
+     "Yahoo; 52w base 204,0 (2025-12-29); YTD base 210"
     ],
     [
      "Volume harian rata-rata",
@@ -6029,8 +6029,8 @@
     ],
     [
      "52周涨跌 / 2026 年内",
-     "-48.0% / -50.5%",
-     "Yahoo；52w base 200.0 (2025-12-23)；YTD base 210"
+     "-49.0% / -50.5%",
+     "Yahoo；52w base 204.0 (2025-12-29)；YTD base 210"
     ],
     [
      "日均成交量",
@@ -6884,9 +6884,9 @@
    "evEbitda": 2.2,
    "ytdBase": 210,
    "ytdPct": -50.5,
-   "firstClose": 200.0,
-   "firstDate": "2025-12-23",
-   "chg52Pct": -48.0,
+   "firstClose": 204.0,
+   "firstDate": "2025-12-29",
+   "chg52Pct": -49.0,
    "hi52": 364,
    "lo52": 102,
    "lo52Date": "2026-11-04",
